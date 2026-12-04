@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="Illustrative East Village neighborhood map">
+<rect width="1000" height="1000" fill="#e8ebdf"/>
+<defs><pattern id="blocks" width="53" height="53" patternUnits="userSpaceOnUse" patternTransform="rotate(23)"><rect x="5" y="5" width="41" height="42" rx="3" fill="#dfe4d6"/></pattern></defs>
+<rect width="1000" height="1000" fill="url(#blocks)" opacity=".42"/>
+<path d="M 960 1000 L 1000 780 L 1000 1000 Z" fill="#cadbd7"/>
+<polygon points="613.6,200.0 863.6,100.0 1045.5,210.0 795.5,305.0" fill="#d2ddc4"/>
+<polyline points="-299.1,1200.0 617.3,-200.0" fill="none" stroke="#d4d9cd" stroke-width="24"/>
+<polyline points="-299.1,1200.0 617.3,-200.0" fill="none" stroke="#fcfcf8" stroke-width="18"/>
+<polyline points="-144.5,1200.0 771.8,-200.0" fill="none" stroke="#d4d9cd" stroke-width="24"/>
+<polyline points="-144.5,1200.0 771.8,-200.0" fill="none" stroke="#fcfcf8" stroke-width="18"/>
+<polyline points="19.1,1200.0 935.5,-200.0" fill="none" stroke="#d4d9cd" stroke-width="24"/>
+<polyline points="19.1,1200.0 935.5,-200.0" fill="none" stroke="#fcfcf8" stroke-width="18"/>
+<polyline points="178.2,1200.0 1094.5,-200.0" fill="none" stroke="#d4d9cd" stroke-width="24"/>
+<polyline points="178.2,1200.0 1094.5,-200.0" fill="none" stroke="#fcfcf8" stroke-width="18"/>
+<polyline points="341.8,1200.0 1258.2,-200.0" fill="none" stroke="#d4d9cd" stroke-width="24"/>
+<polyline points="341.8,1200.0 1258.2,-200.0" fill="none" stroke="#fcfcf8" stroke-width="18"/>
+<polyline points="505.5,1200.0 1421.8,-200.0" fill="none" stroke="#d4d9cd" stroke-width="24"/>
+<polyline points="505.5,1200.0 1421.8,-200.0" fill="none" stroke="#fcfcf8" stroke-width="18"/>
+<polyline points="-227.3,560.0 1227.3,1072.0" fill="none" stroke="#d4d9cd" stroke-width="22"/>
+<polyline points="-227.3,560.0 1227.3,1072.0" fill="none" stroke="#fcfcf8" stroke-width="19"/>
+<polyline points="-227.3,510.0 1227.3,1022.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,510.0 1227.3,1022.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,475.0 1227.3,987.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,475.0 1227.3,987.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,440.0 1227.3,952.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,440.0 1227.3,952.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,405.0 1227.3,917.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,405.0 1227.3,917.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,370.0 1227.3,882.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,370.0 1227.3,882.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,335.0 1227.3,847.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,335.0 1227.3,847.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,300.0 1227.3,812.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,300.0 1227.3,812.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,265.0 1227.3,777.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,265.0 1227.3,777.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,230.0 1227.3,742.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,230.0 1227.3,742.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,195.0 1227.3,707.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,195.0 1227.3,707.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,160.0 1227.3,672.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,160.0 1227.3,672.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,125.0 1227.3,637.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,125.0 1227.3,637.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,90.0 1227.3,602.0" fill="none" stroke="#d4d9cd" stroke-width="15"/>
+<polyline points="-227.3,90.0 1227.3,602.0" fill="none" stroke="#fcfcf8" stroke-width="12"/>
+<polyline points="-227.3,55.0 1227.3,567.0" fill="none" stroke="#d4d9cd" stroke-width="22"/>
+<polyline points="-227.3,55.0 1227.3,567.0" fill="none" stroke="#fcfcf8" stroke-width="19"/>
+<polygon points="581.0,584.5 714.0,631.3 769.9,546.0 636.9,499.2" fill="#cbd7b8" stroke="#b8c8a2" stroke-width="2"/>
+<path d="M 602 540 Q 660 575 694 600" stroke="#e5ebdc" stroke-width="6" fill="none"/>
+<circle cx="610.0" cy="547.0" r="15" fill="#bdcda9" opacity=".8"/>
+<circle cx="634.0" cy="537.0" r="14" fill="#bdcda9" opacity=".8"/>
+<circle cx="674.0" cy="548.0" r="17" fill="#bdcda9" opacity=".8"/>
+<circle cx="699.0" cy="567.0" r="12" fill="#bdcda9" opacity=".8"/>
+<circle cx="604.0" cy="590.0" r="13" fill="#bdcda9" opacity=".8"/>
+<circle cx="639.0" cy="606.0" r="14" fill="#bdcda9" opacity=".8"/>
+<circle cx="679.0" cy="595.0" r="13" fill="#bdcda9" opacity=".8"/>
+<g fill="#87917d" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">
+<text x="214.7" y="415.0" transform="rotate(-62 214.7 415.0)">3rd Avenue</text>
+<text x="369.3" y="415.0" transform="rotate(-62 369.3 415.0)">2nd Avenue</text>
+<text x="532.9" y="415.0" transform="rotate(-62 532.9 415.0)">1st Avenue</text>
+<text x="692.0" y="415.0" transform="rotate(-62 692.0 415.0)">Avenue A</text>
+<text x="855.6" y="415.0" transform="rotate(-62 855.6 415.0)">Avenue B</text>
+<text x="1019.3" y="415.0" transform="rotate(-62 1019.3 415.0)">Avenue C</text>
+<text x="372.7" y="775.2" transform="rotate(15 372.7 775.2)">E Houston St</text>
+<text x="145.5" y="645.2" transform="rotate(15 145.5 645.2)">E 1st St</text>
+<text x="372.7" y="690.2" transform="rotate(15 372.7 690.2)">E 2nd St</text>
+<text x="145.5" y="575.2" transform="rotate(15 145.5 575.2)">E 3rd St</text>
+<text x="372.7" y="620.2" transform="rotate(15 372.7 620.2)">E 4th St</text>
+<text x="145.5" y="505.2" transform="rotate(15 145.5 505.2)">E 5th St</text>
+<text x="372.7" y="550.2" transform="rotate(15 372.7 550.2)">E 6th St</text>
+<text x="145.5" y="435.2" transform="rotate(15 145.5 435.2)">E 7th St</text>
+<text x="372.7" y="480.2" transform="rotate(15 372.7 480.2)">St Marks Pl</text>
+<text x="145.5" y="365.2" transform="rotate(15 145.5 365.2)">E 9th St</text>
+<text x="372.7" y="410.2" transform="rotate(15 372.7 410.2)">E 10th St</text>
+<text x="145.5" y="295.2" transform="rotate(15 145.5 295.2)">E 11th St</text>
+<text x="372.7" y="340.2" transform="rotate(15 372.7 340.2)">E 12th St</text>
+<text x="145.5" y="225.2" transform="rotate(15 145.5 225.2)">E 13th St</text>
+<text x="372.7" y="270.2" transform="rotate(15 372.7 270.2)">E 14th St</text>
+</g>
+<text x="390.9" y="595.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" letter-spacing="3" fill="#8a947f" opacity=".6">EAST VILLAGE</text>
+<text x="863.6" y="700.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" letter-spacing="3" fill="#8a947f" opacity=".6">ALPHABET CITY</text>
+<text x="809.1" y="180.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#8a947f" opacity=".6">STUYVESANT TOWN</text>
+<text x="372.7" y="855.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#8a947f" opacity=".6">LOWER EAST SIDE</text>
+<text x="650.0" y="574.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#748566"><tspan x="650.0" dy="0">Tompkins</tspan><tspan x="650.0" dy="17">Square Park</tspan></text>
+<text x="22" y="978" font-family="Arial,sans-serif" font-size="11" fill="#87917d">Illustrative neighborhood map · not for navigation</text></svg>

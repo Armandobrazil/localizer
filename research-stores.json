@@ -1,0 +1,356 @@
+{
+  "researched_on": "2026-12-04",
+  "research_method": "Google Maps public listings inspected directly in Chrome via CUA; official merchant websites checked via web and public HTML. goplaces binary and GOOGLE_PLACES_API_KEY unavailable.",
+  "recommended_selection": [
+    "auh2o",
+    "tokio7",
+    "cure",
+    "livelive",
+    "flowerpower",
+    "tokyojoe"
+  ],
+  "limits": [
+    "This is a research selection, not confirmation of partnership, consent to listing, Localize(r) certification, current stock, current prices or fulfilment agreements.",
+    "Google Maps CID/data IDs are supplied rather than invented API Place IDs. Place IDs were not exposed by the inspected public interface.",
+    "Coordinates are decoded centers of Google Maps Plus Code cells; they are approximate merchant positions, not map camera center coordinates.",
+    "Environmental descriptions are narrowly attributed to merchants; local presence and natural products do not establish regenerative practices.",
+    "No Google review text or rating was reused.",
+    "Demo products, prices, stock, delivery terms and transactions must remain explicitly simulated unless separately sourced."
+  ],
+  "stores": [
+    {
+      "id": "auh2o",
+      "name": "AuH2O Thriftique",
+      "category": "fashion",
+      "categories": [
+        "Secondhand",
+        "Vintage",
+        "Upcycled clothing"
+      ],
+      "google_category": "Second hand store",
+      "address": "84 E 7th St, New York, NY 10003",
+      "plus_code": "P2G7+RF",
+      "google_data_id": "0x89c2599cde15e4ef:0x8783fd5f794251a1",
+      "website": "https://www.auh2oshop.com/",
+      "address_source": "https://www.auh2oshop.com/new-york-city",
+      "reasons": [
+        {
+          "label": "Secondhand & upcycled",
+          "detail": "A blend of secondhand, vintage and upcycled clothing, shoes, accessories and jewelry.",
+          "source_url": "https://www.auh2oshop.com/new-york-city",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Accessible prices",
+          "detail": "The shop says sustainable shopping should be accessible and maintains $5 and $10 racks.",
+          "source_url": "https://www.auh2oshop.com/new-york-city",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Neighborhood flagship",
+          "detail": "Its New York flagship is on East 7th Street, with online shopping through Instagram.",
+          "source_url": "https://www.auh2oshop.com/",
+          "evidence_type": "merchant_statement"
+        }
+      ],
+      "neighborhood": "East Village, Manhattan",
+      "city": "New York",
+      "country": "US",
+      "location": {
+        "lat": 40.7270625,
+        "lng": -73.9863125
+      },
+      "lat": 40.7270625,
+      "lng": -73.9863125,
+      "coordinate_source": "Google Maps displayed Plus Code, decoded to cell center",
+      "coordinate_precision": "Approximate 0.000125 degree cell (~14 m latitude); suitable for demo markers, not navigation",
+      "google_cid": "9764927003567477153",
+      "maps_url": "https://www.google.com/maps?cid=9764927003567477153",
+      "place_id": null,
+      "google_maps_verified_on": "2026-12-04",
+      "verification_status": "Public Google Maps listing and official website checked; no Localize(r) vetting or partnership verified",
+      "localizer_rating": null,
+      "regenerative_certification": null
+    },
+    {
+      "id": "tokio7",
+      "name": "Tokio 7",
+      "category": "fashion",
+      "categories": [
+        "Consignment",
+        "Designer resale",
+        "Vintage"
+      ],
+      "google_category": "Consignment shop",
+      "address": "83 E 7th St, New York, NY 10003",
+      "plus_code": "P2G7+WG",
+      "google_data_id": "0x89c2599ce97f1263:0x8f86f9029234aa46",
+      "website": "https://tokio7ny.com/",
+      "address_source": "https://tokio7ny.com/",
+      "reasons": [
+        {
+          "label": "Consignment model",
+          "detail": "The store accepts goods on consignment, giving existing fashion another route to an owner.",
+          "source_url": "https://tokio7ny.com/pages/consignment-policy",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Curated designers",
+          "detail": "Staff select clothing, shoes, bags and vintage items from high-end and local designers.",
+          "source_url": "https://tokio7ny.com/pages/our-story",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Japanese heritage",
+          "detail": "Founded in 1996 by Makoto Watanabe, the shop highlights designers from Japan.",
+          "source_url": "https://tokio7ny.com/pages/our-story",
+          "evidence_type": "merchant_statement"
+        }
+      ],
+      "neighborhood": "East Village, Manhattan",
+      "city": "New York",
+      "country": "US",
+      "location": {
+        "lat": 40.7273125,
+        "lng": -73.9861875
+      },
+      "lat": 40.7273125,
+      "lng": -73.9861875,
+      "coordinate_source": "Google Maps displayed Plus Code, decoded to cell center",
+      "coordinate_precision": "Approximate 0.000125 degree cell (~14 m latitude); suitable for demo markers, not navigation",
+      "google_cid": "10342227383741098566",
+      "maps_url": "https://www.google.com/maps?cid=10342227383741098566",
+      "place_id": null,
+      "google_maps_verified_on": "2026-12-04",
+      "verification_status": "Public Google Maps listing and official website checked; no Localize(r) vetting or partnership verified",
+      "localizer_rating": null,
+      "regenerative_certification": null
+    },
+    {
+      "id": "cure",
+      "name": "Cure Thrift",
+      "category": "fashion",
+      "categories": [
+        "Thrift",
+        "Vintage",
+        "Accessories"
+      ],
+      "google_category": "Thrift store",
+      "address": "91 3rd Ave, New York, NY 10003",
+      "plus_code": "P2J6+VV",
+      "google_data_id": "0x89c25999366bfc89:0xbe33086c91fdc35f",
+      "website": "https://www.curethriftshop.com/",
+      "address_source": "https://www.curethriftshop.com/our-story",
+      "reasons": [
+        {
+          "label": "Thrift & vintage",
+          "detail": "A curated thrift destination offering fashion, antiques and vintage.",
+          "source_url": "https://www.curethriftshop.com/our-story",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Social mission",
+          "detail": "The nonprofit says it benefits juvenile diabetes research and advocacy.",
+          "source_url": "https://www.curethriftshop.com/our-story",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Local since 2008",
+          "detail": "Founded in 2008 by New Yorker Liz Wolff; now at the corner of 12th Street and Third Avenue.",
+          "source_url": "https://www.curethriftshop.com/our-story",
+          "evidence_type": "merchant_statement"
+        }
+      ],
+      "notes": [
+        "Current address is 91 Third Avenue; 111 East 12th Street is its former location and appears in stale directories."
+      ],
+      "neighborhood": "East Village, Manhattan",
+      "city": "New York",
+      "country": "US",
+      "location": {
+        "lat": 40.7321875,
+        "lng": -73.9878125
+      },
+      "lat": 40.7321875,
+      "lng": -73.9878125,
+      "coordinate_source": "Google Maps displayed Plus Code, decoded to cell center",
+      "coordinate_precision": "Approximate 0.000125 degree cell (~14 m latitude); suitable for demo markers, not navigation",
+      "google_cid": "13705307353417368415",
+      "maps_url": "https://www.google.com/maps?cid=13705307353417368415",
+      "place_id": null,
+      "google_maps_verified_on": "2026-12-04",
+      "verification_status": "Public Google Maps listing and official website checked; no Localize(r) vetting or partnership verified",
+      "localizer_rating": null,
+      "regenerative_certification": null
+    },
+    {
+      "id": "livelive",
+      "name": "Live Live & Organic",
+      "category": "care",
+      "categories": [
+        "Skincare",
+        "Personal care",
+        "Organic beauty"
+      ],
+      "google_category": "Health food store",
+      "address": "261 E 10th St, New York, NY 10009",
+      "plus_code": "P2H8+CM",
+      "google_data_id": "0x89c2599d842dcd53:0x3254e49e28a54035",
+      "website": "https://live-live.com/",
+      "address_source": "https://live-live.com/pages/contact-us",
+      "reasons": [
+        {
+          "label": "Organic skincare selection",
+          "detail": "Its catalogue includes organic skincare and its Bee Yummy skincare line.",
+          "source_url": "https://live-live.com/pages/about-us",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Essential oils & beauty",
+          "detail": "The shop describes a selection of wildcrafted essential oils and natural beauty products.",
+          "source_url": "https://live-live.com/pages/about-us",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "East Village roots",
+          "detail": "The merchant describes more than 22 years in the East Village and publishes its East 10th Street shop address.",
+          "source_url": "https://live-live.com/pages/about-us",
+          "evidence_type": "merchant_statement"
+        }
+      ],
+      "notes": [
+        "Google classifies it primarily as a health food store; the personal care category is supported by its official skincare catalogue.",
+        "Organic and natural are merchant descriptions, not a Localize(r) certification; do not label the entire catalogue vegan (Bee Yummy contains bee-derived ingredients)."
+      ],
+      "neighborhood": "East Village, Manhattan",
+      "city": "New York",
+      "country": "US",
+      "location": {
+        "lat": 40.7285625,
+        "lng": -73.9833125
+      },
+      "lat": 40.7285625,
+      "lng": -73.9833125,
+      "coordinate_source": "Google Maps displayed Plus Code, decoded to cell center",
+      "coordinate_precision": "Approximate 0.000125 degree cell (~14 m latitude); suitable for demo markers, not navigation",
+      "google_cid": "3626774967877976117",
+      "maps_url": "https://www.google.com/maps?cid=3626774967877976117",
+      "place_id": null,
+      "google_maps_verified_on": "2026-12-04",
+      "verification_status": "Public Google Maps listing and official website checked; no Localize(r) vetting or partnership verified",
+      "localizer_rating": null,
+      "regenerative_certification": null
+    },
+    {
+      "id": "flowerpower",
+      "name": "Flower Power Herbs & Roots",
+      "category": "care",
+      "categories": [
+        "Bath & body",
+        "Botanical care",
+        "Soaps"
+      ],
+      "google_category": "Herbal medicine store",
+      "address": "406 E 9th St, New York, NY 10009",
+      "plus_code": "P2H8+46",
+      "google_data_id": "0x89c2599d74c0d8bf:0xbe5e4f177049622a",
+      "website": "https://www.flowerpower.net/",
+      "address_source": "https://www.flowerpower.net/",
+      "reasons": [
+        {
+          "label": "Bath & body range",
+          "detail": "The official shop offers bath and body products, soaps, shea butter, salves and oils.",
+          "source_url": "https://www.flowerpower.net/",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Paper-packed herbs",
+          "detail": "The merchant says its herbs are packed in paper rather than plastic, a policy in place for more than 20 years.",
+          "source_url": "https://www.flowerpower.net/about-flower-power-hours",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Community workshops",
+          "detail": "The East Village store runs workshops and describes serving the herbal community for more than 30 years.",
+          "source_url": "https://www.flowerpower.net/",
+          "evidence_type": "merchant_statement"
+        }
+      ],
+      "notes": [
+        "Classified as personal care for the demo based on its bath and body assortment. No medical efficacy or regenerative claim is inferred."
+      ],
+      "neighborhood": "East Village, Manhattan",
+      "city": "New York",
+      "country": "US",
+      "location": {
+        "lat": 40.7278125,
+        "lng": -73.9844375
+      },
+      "lat": 40.7278125,
+      "lng": -73.9844375,
+      "coordinate_source": "Google Maps displayed Plus Code, decoded to cell center",
+      "coordinate_precision": "Approximate 0.000125 degree cell (~14 m latitude); suitable for demo markers, not navigation",
+      "google_cid": "13717488477103809066",
+      "maps_url": "https://www.google.com/maps?cid=13717488477103809066",
+      "place_id": null,
+      "google_maps_verified_on": "2026-12-04",
+      "verification_status": "Public Google Maps listing and official website checked; no Localize(r) vetting or partnership verified",
+      "localizer_rating": null,
+      "regenerative_certification": null
+    },
+    {
+      "id": "tokyojoe",
+      "name": "Tokyo Joe NYC",
+      "category": "fashion",
+      "categories": [
+        "Consignment",
+        "Designer resale",
+        "Vintage"
+      ],
+      "google_category": "Consignment shop",
+      "address": "334 E 11th St, New York, NY 10003",
+      "plus_code": "P2H8+R3",
+      "google_data_id": "0x89c2599dc05e33d3:0xdc49808e1623992f",
+      "website": "https://tokyojoenyc.com/",
+      "address_source": "https://tokyojoenyc.com/contact",
+      "reasons": [
+        {
+          "label": "Extending fashion life",
+          "detail": "The merchant explicitly describes its commitment to extending the life cycle of fashion through consignment.",
+          "source_url": "https://tokyojoenyc.com/about",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "Curated vintage",
+          "detail": "The boutique focuses on selected designer pieces and vintage garments.",
+          "source_url": "https://tokyojoenyc.com/about",
+          "evidence_type": "merchant_statement"
+        },
+        {
+          "label": "East Village since 1994",
+          "detail": "A neighborhood consignment business with Japanese roots, open since 1994.",
+          "source_url": "https://tokyojoenyc.com/about",
+          "evidence_type": "merchant_statement"
+        }
+      ],
+      "neighborhood": "East Village, Manhattan",
+      "city": "New York",
+      "country": "US",
+      "location": {
+        "lat": 40.7295625,
+        "lng": -73.9848125
+      },
+      "lat": 40.7295625,
+      "lng": -73.9848125,
+      "coordinate_source": "Google Maps displayed Plus Code, decoded to cell center",
+      "coordinate_precision": "Approximate 0.000125 degree cell (~14 m latitude); suitable for demo markers, not navigation",
+      "google_cid": "15873359709389166895",
+      "maps_url": "https://www.google.com/maps?cid=15873359709389166895",
+      "place_id": null,
+      "google_maps_verified_on": "2026-12-04",
+      "verification_status": "Public Google Maps listing and official website checked; no Localize(r) vetting or partnership verified",
+      "localizer_rating": null,
+      "regenerative_certification": null
+    }
+  ]
+}

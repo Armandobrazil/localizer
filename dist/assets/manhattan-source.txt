@@ -1,0 +1,5 @@
+Manhattan and NYC borough shore boundaries: official NYC Department of City Planning Borough Boundaries, current dataset gthc-hcne (26c), downloaded 2026-12-04 from https://data.cityofnewyork.us/resource/gthc-hcne.geojson?$limit=10 . Dataset metadata: https://catalog.data.gov/dataset/borough-boundaries . Raw source retained as nyc-borough-boundaries.geojson (5 boroughs). Boundary outlines simplified for SVG using an 8-unit projected tolerance.
+
+East Village active area is an illustrative service polygon defined for this prototype, NOT an official neighborhood boundary. Rues/avenues, Central Park/Tompkins shapes, smaller parks, contextual New Jersey bank and labels are simplified schematic context. No routing or navigation accuracy is claimed. Actual merchant markers are added by the application.
+
+Projection: x=(lng+74.04)*60000; y=(40.90-lat)*80000. SVG viewBox 0 0 8400 16800; bbox longitude -74.04 to -73.90, latitude 40.69 to 40.90.
