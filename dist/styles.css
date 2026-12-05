@@ -166,3 +166,69 @@ img[src="assets/shop-care-ritual.jpg"] {
 .shop-hero-score-label small,
 .shop-hero-score strong span { color: var(--muted); font-size: 10px; font-weight: 650; }
 .shop-hero-score strong { font-size: 20px; line-height: 1; white-space: nowrap; }
+
+.shop-photo-gallery {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+.shop-photo-gallery [hidden] { display: none; }
+.shop-photo-category {
+    position: absolute;
+    left: 19px;
+    top: 19px;
+    background: #fffffff0;
+}
+.hero-photo .shop-owner-portrait { object-position: center 40%; }
+.shop-owner-caption {
+    max-width: calc(100% - 20px);
+    padding: 5px 7px;
+    border-radius: 5px;
+    background: #172b23e8;
+    color: #fff;
+    font-size: 10px;
+}
+.shop-photo-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.shop-photo-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 58px;
+    padding: 5px 8px 5px 5px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--green);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.shop-photo-option:hover,
+.shop-photo-option[aria-pressed="true"] {
+    border-color: var(--green);
+    background: var(--sage);
+}
+.shop-photo-option img {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 46px;
+    border-radius: 6px;
+    object-fit: cover;
+    object-position: center 40%;
+}
+.shop-photo-option small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 550;
+}
+@media (max-width: 480px) {
+    .shop-photo-option { font-size: 12px; }
+    .shop-photo-option img { flex-basis: 42px; width: 42px; height: 43px; }
+}

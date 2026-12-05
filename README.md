@@ -32,7 +32,7 @@ All products, prices, photos, delivery terms, orders, credit and Localize(r) ass
 
 The map uses a local SVG with NYC Department of City Planning borough boundaries and illustrative streets. It is not a Google Maps tile layer or navigation service. Approximate shop coordinates are plotted over this base; `dist/assets/manhattan-source.txt` documents the source and the simplified elements.
 
-Images are stock illustrations, not photos of the real stores or their inventory. `dist/assets/sources.json` records sources. Google Fonts are an optional visual enhancement; system font fallbacks preserve the entire experience if unavailable.
+Shop and product photos use illustrative stock photography. On eight selected shop pages, the Owners & storefront view shows AI-generated fictional people and storefronts. `dist/assets/sources.json` records stock sources and image-generation prompts. Google Fonts are an optional visual enhancement; system font fallbacks preserve the entire experience if unavailable.
 
 ## Delivery address and score
 
