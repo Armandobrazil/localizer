@@ -167,17 +167,37 @@ img[src="assets/shop-care-ritual.jpg"] {
 .shop-hero-score strong span { color: var(--muted); font-size: 10px; font-weight: 650; }
 .shop-hero-score strong { font-size: 20px; line-height: 1; white-space: nowrap; }
 
-.shop-photo-gallery {
-    display: grid;
-    gap: 10px;
-    min-width: 0;
+.shop-photo-gallery { min-width: 0; }
+.shop-photo-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    user-select: none;
 }
-.shop-photo-gallery [hidden] { display: none; }
+.shop-photo-track::-webkit-scrollbar { display: none; }
+.shop-photo-track:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -3px;
+}
+.shop-photo-slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
 .shop-photo-category {
     position: absolute;
     left: 19px;
     top: 19px;
     background: #fffffff0;
+    pointer-events: none;
 }
 .hero-photo .shop-owner-portrait { object-position: center 40%; }
 .shop-owner-caption {
@@ -188,47 +208,23 @@ img[src="assets/shop-care-ritual.jpg"] {
     color: #fff;
     font-size: 10px;
 }
-.shop-photo-options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-}
-.shop-photo-option {
+.shop-photo-pagination {
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 9px;
-    min-height: 58px;
-    padding: 5px 8px 5px 5px;
-    text-align: left;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    color: var(--green);
-    background: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.25;
 }
-.shop-photo-option:hover,
-.shop-photo-option[aria-pressed="true"] {
-    border-color: var(--green);
-    background: var(--sage);
+.shop-photo-dot {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 33px;
+    border-radius: 8px;
 }
-.shop-photo-option img {
-    flex: 0 0 50px;
-    width: 50px;
-    height: 46px;
-    border-radius: 6px;
-    object-fit: cover;
-    object-position: center 40%;
+.shop-photo-dot::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b8c4b7;
 }
-.shop-photo-option small {
-    display: block;
-    margin-top: 3px;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 550;
-}
-@media (max-width: 480px) {
-    .shop-photo-option { font-size: 12px; }
-    .shop-photo-option img { flex-basis: 42px; width: 42px; height: 43px; }
-}
+.shop-photo-dot[aria-pressed="true"]::after { background: var(--green); }

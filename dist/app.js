@@ -77,7 +77,7 @@ if(!state.onboarded){root.innerHTML=signup();modalRoot.innerHTML='';bindDelivery
 if(ui.view==='loading'){root.innerHTML=loader();modalRoot.innerHTML='';return}
 const views={discover:explorer,shop:shopPage,catalog:catalogPage,checkout:checkoutPage,tracking:trackingPage,referrals:referralPage,profile:profilePage,merchant:merchantPage,join:joinPage,promise:promisePage};
 root.innerHTML=header()+(views[ui.view]||explorer)()+demoControls();
-renderModal();bindMap();
+renderModal();bindMap();bindShopPhotos();
 }
 function signup(){return `<main class="auth-shell"><section class="auth-story"><img src="assets/city.jpg" alt="A tree-lined street in East Village, New York">${brand(true)}<div class="auth-story-copy"><span class="eyebrow" style="color:#d7e5bb">A little closer. A little better.</span><h1>Good things.<br>Closer to <span class="italic">home.</span></h1><p>The shops with a story. The people making a difference. Your neighborhood, brought together.</p></div><div class="auth-story-foot"><span>East Village, New York</span><span>Shop local. Think regenerative.</span></div></section><section class="auth-form-area"><span class="auth-top-right">LOCALIZE(R) · INTERACTIVE DEMO</span><div class="auth-form">${ui.authStep===0?`<div class="eyebrow">Welcome to your neighborhood</div><h1>A better way<br>to shop nearby.</h1><p>Meet local shops worth knowing. Find things worth keeping.</p><div class="role-switch" role="group" aria-label="Choose how to try the demo"><button class="role-option active" type="button" data-action="focus-buyer-signup">${icon('bag')}<strong>I shop locally</strong><small>Discover your neighborhood</small></button><button class="role-option" type="button" data-action="start-merchant-demo">${icon('store')}<strong>I run a shop</strong><small>Open a sample shop</small></button></div><form id="signup-form"><div class="form-field"><label for="signup-name">Your name</label><input id="signup-name" name="name" autocomplete="given-name" placeholder="Alex" required maxlength="60"></div><div class="form-field"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="140"></div><button class="btn wide" type="submit">Create demo account</button></form><button class="explore-first" data-action="skip-signup">Explore the demo first</button><div class="form-foot">A simulated sign-up. No email is sent.<br>Your demo stays in this browser.</div>`:`<div class="eyebrow">Make yourself at home</div><h1>Let's keep<br>it <span class="italic">local.</span></h1><p>Hi ${esc(state.user.name.split(' ')[0])}. Start with a neighborhood full of good discoveries.</p><div class="location-card"><div class="flex">${icon('pin')}<strong>East Village, Manhattan</strong></div><p>Our first neighborhood. Your demo playground.</p></div><form id="location-form"><div class="form-field"><label for="address">Demo delivery address</label><div class="delivery-address-combobox"><input id="address" name="address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="delivery-address-list" autocomplete="off" placeholder="${esc(window.LOCALIZER_DELIVERY_ADDRESS.sample)}" aria-describedby="delivery-address-hint delivery-address-feedback" required maxlength="160"><ul id="delivery-address-list" class="delivery-address-list" role="listbox" aria-label="East Village address suggestions" hidden></ul></div><div class="delivery-address-options"><p id="delivery-address-hint">Start typing to find an East Village address.</p><button class="text-btn" type="button" data-action="sample-delivery-address">Use demo address</button></div><p id="delivery-address-feedback" class="delivery-address-feedback" role="status"></p></div><label class="small">What matters to you?</label><div class="preference-grid">${['Less waste','Local community','Thoughtful sourcing','Everyday convenience'].map(s=>`<button type="button" class="chip ${state.user.priorities.includes(s)?'active':''}" data-action="preference" data-id="${esc(s)}" aria-pressed="${state.user.priorities.includes(s)}">${s}</button>`).join('')}</div><button class="btn wide" type="submit">Find my neighborhood</button></form><div class="form-foot">We check the building address in this browser.<br>Your address stays on this device.</div>`}</div></section></main>`}
 function updateDeliveryAddress(field, showError = false) {
@@ -402,37 +402,78 @@ const scoringSteps = [
 ];
 function scorePanel(s){return `<section class="score-panel" aria-label="Illustrative Localize(r) shop assessment"><div class="score-summary"><div class="score-ring"><strong>${s.demoScore}</strong><small>OUT OF 100</small></div><div><h3>Localize(r) score</h3><p>Thoughtful in more ways than one.</p><span class="badge" style="font-size:10px;margin-top:8px">Illustrative assessment</span><br><button class="score-info" data-action="score" data-id="${s.id}">${icon('info')}How we assess a shop</button></div></div><div class="score-dimensions">${dimensions.map((d,i)=>`<div><div class="dimension-name"><span>${d}</span><strong>${s.scores[i]}/100</strong></div><div class="bar"><i style="width:${s.scores[i]}%"></i></div></div>`).join('')}</div></section>`}
 function shopPhotos(s) {
-    const hasPortrait = Boolean(s.ownerPhoto);
-    const showingPortrait = hasPortrait && ui.shopPhoto === 'owners';
-    const shopPhoto = `<img data-photo-view="industry" src="${esc(s.image)}" alt="${shopImageAlt(s)}" ${showingPortrait ? 'hidden' : ''}>`;
-    const portrait = hasPortrait ? `<img class="shop-owner-portrait" data-photo-view="owners" src="${esc(s.ownerPhoto)}" alt="${esc(s.ownerPhotoAlt)}" loading="lazy" ${showingPortrait ? '' : 'hidden'}>` : '';
+    const shopPhoto = `<img src="${esc(s.image)}" alt="${shopImageAlt(s)}" draggable="false">
+        <span class="photo-note">Illustrative shop photo</span>`;
+    const category = `<span class="badge shop-photo-category">${esc(s.tag)}</span>`;
+    if (!s.ownerPhoto) return `<div class="hero-photo">${shopPhoto}${category}</div>`;
+
+    const showingPortrait = ui.shopPhoto === 'owners';
     return `<div class="shop-photo-gallery">
         <div class="hero-photo">
-            ${shopPhoto}${portrait}
-            <span class="badge shop-photo-category">${esc(s.tag)}</span>
-            <span class="photo-note" data-photo-view="industry" ${showingPortrait ? 'hidden' : ''}>Illustrative shop photo</span>
-            ${hasPortrait ? `<span class="photo-note shop-owner-caption" data-photo-view="owners" ${showingPortrait ? '' : 'hidden'}>AI illustration · Fictional owners and storefront</span>` : ''}
+            <div class="shop-photo-track" tabindex="0" role="group" aria-label="Shop photos, swipe or use the arrow keys">
+                <div class="shop-photo-slide" data-photo-view="industry" aria-hidden="${showingPortrait}">${shopPhoto}</div>
+                <div class="shop-photo-slide" data-photo-view="owners" aria-hidden="${!showingPortrait}">
+                    <img class="shop-owner-portrait" src="${esc(s.ownerPhoto)}" alt="${esc(s.ownerPhotoAlt)}" draggable="false" loading="lazy">
+                    <span class="photo-note shop-owner-caption">AI illustration · Fictional owners and storefront</span>
+                </div>
+            </div>
+            ${category}
         </div>
-        ${hasPortrait ? `<div class="shop-photo-options" role="group" aria-label="Shop photos">
-            <button class="shop-photo-option" type="button" data-action="shop-photo" data-id="industry" aria-pressed="${!showingPortrait}">
-                <img src="${esc(s.image)}" alt="" loading="lazy"><span>Shop photo</span>
-            </button>
-            <button class="shop-photo-option" type="button" data-action="shop-photo" data-id="owners" aria-pressed="${showingPortrait}">
-                <img src="${esc(s.ownerPhoto)}" alt="" loading="lazy"><span>Owners &amp; storefront<small>AI illustration</small></span>
-            </button>
-        </div>` : ''}
+        <div class="shop-photo-pagination" role="group" aria-label="Choose a shop photo">
+            <button class="shop-photo-dot" type="button" data-action="shop-photo" data-id="industry" aria-label="Shop photo, 1 of 2" aria-pressed="${!showingPortrait}"></button>
+            <button class="shop-photo-dot" type="button" data-action="shop-photo" data-id="owners" aria-label="Owners and storefront, AI illustration, 2 of 2" aria-pressed="${showingPortrait}"></button>
+        </div>
     </div>`;
 }
 
+function scrollToShopPhoto(track, photo) {
+    const left = photo === 'owners' ? track.clientWidth : 0;
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    track.scrollTo({left, behavior});
+}
+
 function selectShopPhoto(button) {
-    const gallery = button.closest('.shop-photo-gallery');
-    ui.shopPhoto = button.dataset.id;
-    for (const item of gallery.querySelectorAll('[data-photo-view]')) {
-        item.hidden = item.dataset.photoView !== ui.shopPhoto;
-    }
-    for (const option of gallery.querySelectorAll('.shop-photo-option')) {
-        option.setAttribute('aria-pressed', String(option === button));
-    }
+    const track = $('.shop-photo-track', button.closest('.shop-photo-gallery'));
+    scrollToShopPhoto(track, button.dataset.id);
+}
+
+function bindShopPhotos() {
+    const track = $('.shop-photo-track');
+    if (!track) return;
+    if (ui.shopPhoto === 'owners') track.scrollLeft = track.clientWidth;
+    const gallery = track.closest('.shop-photo-gallery');
+
+    track.addEventListener('scroll', () => {
+        const photo = track.scrollLeft >= track.clientWidth / 2 ? 'owners' : 'industry';
+        if (ui.shopPhoto === photo) return;
+        ui.shopPhoto = photo;
+        for (const dot of gallery.querySelectorAll('.shop-photo-dot')) {
+            dot.setAttribute('aria-pressed', String(dot.dataset.id === photo));
+        }
+        for (const slide of track.children) {
+            slide.setAttribute('aria-hidden', String(slide.dataset.photoView !== photo));
+        }
+    }, {passive:true});
+
+    track.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        scrollToShopPhoto(track, event.key === 'ArrowLeft' ? 'industry' : 'owners');
+    });
+
+    let mouseStart = null;
+    track.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        mouseStart = event.clientX;
+        track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener('pointerup', event => {
+        if (mouseStart === null) return;
+        const distance = event.clientX - mouseStart;
+        mouseStart = null;
+        if (Math.abs(distance) >= 35) scrollToShopPhoto(track, distance < 0 ? 'owners' : 'industry');
+    });
+    track.addEventListener('lostpointercapture', () => {mouseStart = null;});
 }
 
 function shopPage(){const s=shop(ui.shop);if(!s)return explorer();return `<main class="page"><button class="back-button" data-action="discover">${icon('back')}Back to neighborhood</button><section class="shop-hero">${shopPhotos(s)}<div class="hero-copy"><div class="eyebrow">EAST VILLAGE · ${dist(s).toUpperCase()}</div><h1>${esc(s.name)}</h1><button class="shop-hero-score" data-action="score" data-id="${s.id}" aria-label="Localize(r) demo score ${s.demoScore} out of 100. How we assess a shop">${icon('leaf')}<span class="shop-hero-score-label"><span>Localize(r) score</span><small>Illustrative assessment</small></span><strong>${s.demoScore}<span>/100</span></strong>${icon('info')}</button><p class="mission">${esc(s.mission)}</p><p>${esc(s.description)}</p><p class="tiny" style="font-size:11px;margin-top:9px">${s.website?(s.mockEdited?"Demo storefront information edited in this browser.":"Editorial summary based on the shop's website."):(s.demoOrigin==='seed'?"Fictional shop for exploring this demo.":"Fictional shop created during the referral demo.")}</p><div class="store-links">${s.website?`<a href="${esc(s.website)}" target="_blank" rel="noopener">${icon('globe')}Official website</a>`:''}${s.maps_url?`<a href="${esc(s.maps_url)}" target="_blank" rel="noopener">${icon('pin')}Find on Google Maps</a>`:''}</div>${s.hours?`<div class="store-practical-details"><span>${icon('clock')}${esc(s.hours)}</span><span>${icon('mail')}${esc(s.contactEmail||'')}</span></div>`:''}</div></section><div class="section-heading"><div><div class="eyebrow">A little preview</div><h2>Good finds from this shop</h2></div><span class="small muted">Illustrative products & prices</span></div><section class="products-grid">${products(s).map(productCard).join('')}</section><div class="shop-all"><button class="btn outline" data-action="catalog" data-id="${s.id}">Shop all products</button></div>${scorePanel(s)}<div class="section-heading"><div><div class="eyebrow">The good behind the goods</div><h2>Why shop here?</h2></div><span class="small muted">A few good reasons.</span></div><section class="reason-grid">${s.reasons.map((r,i)=>`<article class="reason-card"><div class="reason-icon">${icon(['recycle','people','leaf'][i])}</div><h3>${esc(r.label)}</h3><p>${esc(r.detail)}${r.source_url?` <a href="${esc(r.source_url)}" class="tiny" target="_blank" rel="noopener" aria-label="Source for ${esc(r.label)}">Source</a>`:''}</p></article>`).join('')}</section><p class="external-note">${icon('pin')} ${esc(s.address)}<br>${s.website?"Baseline shop information researched from public Google Maps and merchant sources. This demo does not indicate a partnership or an in-person assessment.":"Fictional shop for this interactive demonstration. No real application or evaluation took place."} Products, prices, images and scores are examples.</p></main>`}
