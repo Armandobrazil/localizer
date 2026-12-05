@@ -10,7 +10,7 @@ From this directory:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```
 
-Open http://127.0.0.1:4173. A new browser begins at demo sign-up. “Explore the demo first” skips account entry.
+Open http://127.0.0.1:4173. A new browser begins at demo sign-up. “Explore the demo first” skips buyer sign-up. “I run a shop” opens the fictional Moss & Thread merchant workspace directly.
 
 ## Five-minute demonstration
 
