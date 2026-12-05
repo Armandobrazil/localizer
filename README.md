@@ -14,7 +14,7 @@ Open http://127.0.0.1:4173. A new browser begins at demo sign-up. “Explore the
 
 ## Five-minute demonstration
 
-1. Create a demo account, choose preferences and continue through the leaf loader.
+1. Create a demo account, enter an East Village street address or choose **Use demo address**, and continue through the leaf loader.
 2. Discover AuH2O on the map/list. Read its mission, reasons, score and score-method explanation. Add a demo tee.
 3. Visit Flower Power and add a soap. Open the bag and confirm the demo order: $40 subtotal + one $4.90 delivery = $44.90.
 4. Preview each merchant workspace and mark its own items ready. In Demo controls, start the grouped delivery, then complete it.
@@ -33,6 +33,12 @@ All products, prices, photos, delivery terms, orders, credit and Localize(r) ass
 The map uses a local SVG with NYC Department of City Planning borough boundaries and illustrative streets. It is not a Google Maps tile layer or navigation service. Approximate shop coordinates are plotted over this base; `dist/assets/manhattan-source.txt` documents the source and the simplified elements.
 
 Images are stock illustrations, not photos of the real stores or their inventory. `dist/assets/sources.json` records sources. Google Fonts are an optional visual enhancement; system font fallbacks preserve the entire experience if unavailable.
+
+## Delivery address and score
+
+Onboarding matches the building, formats the address and uses its coordinates for the home marker. Address checks run locally against the bundled [NYC Open Data AddressPoint](https://data.cityofnewyork.us/City-Government/AddressPoint/uf93-f8nk/about_data) snapshot, clipped to [East Village NTA MN0303](https://data.cityofnewyork.us/City-Government/2020-Neighborhood-Tabulation-Areas-NTAs-Tabular/9nt8-h7nd/explore) on December 4, 2026. The snapshot retains street, building number, ZIP code and coordinates for the demo. Apartment details are optional and the lookup is at building level.
+
+The **Our approach** page describes the proposed in-person review, four assessment categories and how their rounded average is illustrated in the demo. The store score dialog uses the same criteria and review steps.
 
 ## Files and state
 
@@ -53,7 +59,7 @@ JavaScript syntax checks passed. The UI was exercised in Chrome at desktop and a
 
 The map now filters results by the actual current viewport; the shopping radius has been removed. Drag, wheel/pinch zoom, keyboard panning and the zoom buttons update the visible shop list. Category icons, industry labels and illustrative scores appear on individual markers; nearby shops cluster and can be expanded. Clicking a shop first opens a rich preview with its description, reason and score before the full storefront.
 
-`dist/assets/manhattan.svg` uses NYC Department of City Planning borough boundary geometry (dataset `gthc-hcne`) with simplified streets. East Village is highlighted; the rest of Manhattan is gray. A Manhattan overview and an East Village return button are provided. The saved user demo address has a home marker and a recenter control; the demo location is fixed and explicitly labeled as approximate.
+`dist/assets/manhattan.svg` uses NYC Department of City Planning borough boundary geometry (dataset `gthc-hcne`) with simplified streets. East Village is highlighted; the rest of Manhattan is gray. A Manhattan overview and an East Village return button are provided. The home marker uses the confirmed building location, with a default East Village location for guest and older sessions.
 
 Ten clearly marked fictional shops complement the six researched merchants. Mock store scores remain separate from source-backed merchant facts.
 
