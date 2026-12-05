@@ -32,7 +32,7 @@ All products, prices, photos, delivery terms, orders, credit and Localize(r) ass
 
 The map uses a local SVG with NYC Department of City Planning borough boundaries and illustrative streets. It is not a Google Maps tile layer or navigation service. Approximate shop coordinates are plotted over this base; `dist/assets/manhattan-source.txt` documents the source and the simplified elements.
 
-Shop and product photos use illustrative stock photography. On eight selected shop pages, the Owners & storefront view shows AI-generated fictional people and storefronts. `dist/assets/sources.json` records stock sources and image-generation prompts. Google Fonts are an optional visual enhancement; system font fallbacks preserve the entire experience if unavailable.
+Shop and product imagery is illustrative. Eight shop pages include portraits of fictional owners and storefronts. The repository records image sources in `asset-sources.json`. Google Fonts are optional, with system font fallbacks when unavailable.
 
 ## Delivery address and score
 
@@ -47,7 +47,8 @@ The **Our approach** page describes the proposed in-person review, four assessme
 - `dist/app.js`: interaction, state, views and simulation.
 - `dist/stores.js`: sourced store fixtures and separately marked demo scores.
 - `dist/research-stores.json`: public research provenance.
-- `dist/assets/`: bundled photos, Manhattan map, NYC DCP boundary source, leaf icon and source records.
+- `dist/assets/`: bundled photos, Manhattan map, NYC DCP boundary source and leaf icon.
+- `asset-sources.json`: repository records for photos and illustrations.
 
 State is kept under `localizer-demo-v1` in browser localStorage. Buyer and merchant views share a single browser session; there is no cross-device sync. A confirmation prevents accidental reset. Escaped user-entered strings are rendered as text. Orders snapshot their line items; grouped delivery waits for all preparations; referral approval credits once.
 

@@ -414,14 +414,14 @@ function shopPhotos(s) {
                 <div class="shop-photo-slide" data-photo-view="industry" aria-hidden="${showingPortrait}">${shopPhoto}</div>
                 <div class="shop-photo-slide" data-photo-view="owners" aria-hidden="${!showingPortrait}">
                     <img class="shop-owner-portrait" src="${esc(s.ownerPhoto)}" alt="${esc(s.ownerPhotoAlt)}" draggable="false" loading="lazy">
-                    <span class="photo-note shop-owner-caption">AI illustration · Fictional owners and storefront</span>
+                    <span class="photo-note shop-owner-caption">Illustrative portrait</span>
                 </div>
             </div>
             ${category}
         </div>
         <div class="shop-photo-pagination" role="group" aria-label="Choose a shop photo">
             <button class="shop-photo-dot" type="button" data-action="shop-photo" data-id="industry" aria-label="Shop photo, 1 of 2" aria-pressed="${!showingPortrait}"></button>
-            <button class="shop-photo-dot" type="button" data-action="shop-photo" data-id="owners" aria-label="Owners and storefront, AI illustration, 2 of 2" aria-pressed="${showingPortrait}"></button>
+            <button class="shop-photo-dot" type="button" data-action="shop-photo" data-id="owners" aria-label="Illustrative owner portrait, 2 of 2" aria-pressed="${showingPortrait}"></button>
         </div>
     </div>`;
 }
