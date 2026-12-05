@@ -59,9 +59,114 @@ const titleCat=s=>s.category==='fashion'?'Clothing & vintage':'Beauty & personal
 const distance=s=>{const h=homeLocation();return Math.sqrt(((s.lat-h.lat)*111.2)**2+((s.lng-h.lng)*84.25)**2)};
 const dist=s=>distance(s)<1?`${Math.max(30,Math.round(distance(s)*1000/10)*10)} m away`:`${distance(s).toFixed(1)} km away`;
 const shopImageAlt=s=>esc(s.imageAlt||'Illustrative shop photo');
-const productTypes={fashion:[['Everyday vintage tee',2800,'assets/tshirt.jpg','A timeless staple for a second life.',['S','M','L']],['Found favorites tote',1800,'assets/tote.jpg','A roomy everyday carry for neighborhood finds.',['One size']],['Pre-loved wardrobe piece',4800,'assets/product-denim-editorial.jpg','A considered addition to a well-loved wardrobe.',['S','M','L']]],care:[['Botanical soap bar',1200,'assets/soap.jpg','A simple daily ritual, inspired by botanical care.',['Original','Unscented']],['Everyday botanical oil',2400,'assets/product-oil-dropper.jpg','A little moment of care in an amber glass bottle.',['30 ml','60 ml']],['Botanical care set',3600,'assets/product-cream-rose.jpg','A thoughtfully paired set for your everyday routine.',['Standard set']]]};
-const productPhoto=(s,index)=>s.productImages?.[index]||productTypes[s.category][index][2];
-const products=(s,all=false)=>productTypes[s.category].map((p,i)=>({id:`${s.id}-${i}`,storeId:s.id,name:p[0],price:p[1],image:productPhoto(s,i),description:p[3],variants:p[4],inventory:24,listed:true,...state.productOverrides[`${s.id}-${i}`]})).filter(p=>all||p.listed);
+const productTypes = {
+    fashion: [
+        {
+            name: 'Everyday vintage tee',
+            price: 2800,
+            image: 'assets/tshirt.jpg',
+            description: 'A pre-owned crewneck with a softly worn finish and an easy, straight fit. Wear it on its own or layer it under an overshirt.',
+            variantLabel: 'Size',
+            variants: {
+                S: '18 in across the chest and 25 in long, laid flat.',
+                M: '20 in across the chest and 27 in long, laid flat.',
+                L: '22 in across the chest and 29 in long, laid flat.'
+            },
+            details: [
+                ['Material', 'Midweight cotton jersey with a ribbed neckline.'],
+                ['Condition', 'Light fading from wear. Seams and neckline are intact.'],
+                ['Care', 'Machine wash cold with similar colors. Hang to dry.']
+            ]
+        },
+        {
+            name: 'Found favorites tote',
+            price: 1800,
+            image: 'assets/tote.jpg',
+            description: 'An open-top canvas tote for books, a few groceries or finds from the neighborhood. Long handles fit comfortably over the shoulder.',
+            variantLabel: 'Size',
+            variants: {'One size': '15 × 16 in with a 10 in handle drop.'},
+            details: [
+                ['Material', 'Heavy cotton canvas with woven cotton handles.'],
+                ['Construction', 'Reinforced handle stitching and a flat base that folds down for storage.'],
+                ['Care', 'Spot clean with cool water and mild soap. Air dry flat.']
+            ]
+        },
+        {
+            name: 'Pre-loved wardrobe piece',
+            price: 4800,
+            image: 'assets/product-denim-editorial.jpg',
+            description: 'A pre-owned denim jacket in washed indigo with a straight, easy fit. The denim has softened with wear, with subtle fading at the seams.',
+            variantLabel: 'Size',
+            variants: {
+                S: '19 in across the chest and 23 in long, laid flat.',
+                M: '21 in across the chest and 24 in long, laid flat.',
+                L: '23 in across the chest and 25 in long, laid flat.'
+            },
+            details: [
+                ['Material', 'Cotton denim with metal buttons and two chest pockets.'],
+                ['Condition', 'Light wear along the cuffs. Seams and buttons are intact.'],
+                ['Care', 'Wash inside out in cold water and air dry.']
+            ]
+        }
+    ],
+    care: [
+        {
+            name: 'Botanical soap bar',
+            price: 1200,
+            image: 'assets/soap.jpg',
+            description: 'A solid hand and body soap for the sink or shower. The bar fits in a small soap dish and comes wrapped in paper.',
+            variantLabel: 'Scent',
+            variants: {
+                Original: '4 oz bar with a light lavender scent.',
+                Unscented: '4 oz bar with no added fragrance.'
+            },
+            details: [
+                ['Ingredients', 'Sample formula made with olive and coconut oils. The Original bar also contains lavender oil.'],
+                ['Packaging', 'Paper wrap around one solid bar.'],
+                ['Care', 'Keep on a draining soap dish between uses so the bar can dry.']
+            ]
+        },
+        {
+            name: 'Everyday botanical oil',
+            price: 2400,
+            image: 'assets/product-oil-dropper.jpg',
+            description: 'A simple body oil with a light texture. The dropper dispenses a few drops at a time for hands, elbows or cuticles.',
+            variantLabel: 'Volume',
+            variants: {
+                '30 ml': '1 fl oz in a compact glass dropper bottle.',
+                '60 ml': '2 fl oz in a larger glass dropper bottle.'
+            },
+            details: [
+                ['Ingredients', 'Sample blend of jojoba and sunflower seed oils, with no added fragrance.'],
+                ['Packaging', 'Amber glass bottle with a screw-top dropper.'],
+                ['Storage', 'Keep the bottle closed and store it away from direct sunlight.']
+            ]
+        },
+        {
+            name: 'Botanical care set',
+            price: 3600,
+            image: 'assets/product-cream-rose.jpg',
+            description: 'Two small jars of botanical hand cream for a bedside table, a desk drawer or a gift. The rich texture spreads easily in a thin layer.',
+            variantLabel: 'Set',
+            variants: {'Standard set': 'Two 30 ml jars, one rose-scented and one unscented.'},
+            details: [
+                ['Ingredients', 'Sample formula with shea butter and sunflower seed oil. The rose cream also contains rose fragrance.'],
+                ['Packaging', 'Two glass jars with screw-top lids in a paper carton.'],
+                ['Care', 'Store the unopened set in a cool, dry place.']
+            ]
+        }
+    ]
+};
+const productPhoto = (store, index) => store.productImages?.[index] || productTypes[store.category][index].image;
+function products(store, all = false) {
+    return productTypes[store.category].map((template, index) => {
+        const id = `${store.id}-${index}`;
+        return {
+            ...template, id, storeId: store.id, image: productPhoto(store, index),
+            inventory: 24, listed: true, ...state.productOverrides[id]
+        };
+    }).filter(item => all || item.listed);
+}
 const product=id=>{const s=stores().find(x=>id.startsWith(x.id+'-'));return s?products(s,true).find(p=>p.id===id):null};
 const cartQty=()=>state.cart.reduce((n,x)=>n+x.qty,0);
 const cartTotal=()=>state.cart.reduce((n,x)=>n+x.price*x.qty,0);
@@ -588,7 +693,99 @@ function appliedFilters(){return (ui.minScore||ui.maxDistance!==null)?`<div clas
 
 function demoControls(){if(ui.view==='discover'&&!ui.demo)return storeFilters();const o=currentOrder();const ready=o&&Object.values(o.preparations).every(Boolean);const pending=state.referrals.filter(r=>r.status==='pending');const ownedPending=state.ownedStores.filter(s=>s.reviewStatus==='pending');return `<button class="demo-toggle" data-action="toggle-controls" aria-label="Demo controls" aria-expanded="${ui.demo}">${icon('settings')}<span>Demo controls</span></button>${ui.demo?`<aside class="demo-panel" aria-label="Demo presentation controls"><div class="flex between"><h3>Make the story move.</h3><button data-action="toggle-controls" aria-label="Close demo controls">${icon('close')}</button></div><p class="tiny" style="margin-top:8px">One browser. Connected experiences. All simulated.</p><div class="section"><label>Neighborhood loader</label><button class="btn light compact wide" data-action="replay-loader">Replay loading animation</button></div>${o?`<div class="section"><label>Latest order · ${o.id}</label><p class="tiny">${Object.values(o.preparations).filter(Boolean).length}/${Object.keys(o.preparations).length} shops ready</p><button class="btn light compact wide" data-action="view-merchant" data-id="${Object.keys(o.preparations).find(id=>!o.preparations[id])||Object.keys(o.preparations)[0]}">Open shop preparation</button><button class="btn compact wide" data-action="advance-delivery" ${!ready||o.status==='delivered'?'disabled':''}>${o.status==='preparing'?'Waiting for shops':o.status==='ready'?'Start grouped delivery':o.status==='out'?'Complete delivery':'Delivery complete'}</button></div>`:''}${pending.length?`<div class="section"><label>Internal assessment · simulated</label>${pending.map(r=>`<button class="btn light compact wide" data-action="approve-referral" data-id="${r.id}">Approve ${esc(r.name)}</button>`).join('')}</div>`:''}${ownedPending.length?`<div class="section"><label>Store applications · simulated review</label>${ownedPending.map(s=>`<button class="btn light compact wide" data-action="approve-owned" data-id="${s.id}">Approve ${esc(s.name)}</button>`).join('')}</div>`:''}</aside>`:''}`}
 function scoreModal(){const s=shop(ui.scoreShop)||stores()[0];return `<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="score-title"><button class="icon-btn modal-close" data-action="close-modal" aria-label="Close score explanation">${icon('close')}</button><div class="eyebrow">Beyond a badge</div><h2 id="score-title">How the Localize(r)<br>score works.</h2><p>A clear view of the good behind a shop. Our proposed process is carried out by our internal team, in person and with a look at the whole business.</p><div class="method-steps">${scoringSteps.map(x=>`<div class="method-step">${icon(x[0])}<h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div><div class="flex gap-lg"><div class="score-ring"><strong>${s.demoScore}</strong><small>OUT OF 100</small></div><div><h3>${esc(s.name)}</h3><p style="margin-top:7px">Illustrative shop assessment</p></div></div>${dimensions.map((d,i)=>`<div class="score-dimension-detail"><div class="flex between"><strong>${d}</strong><strong>${s.scores[i]}/100</strong></div><div class="bar" style="margin-top:10px"><i style="width:${s.scores[i]}%"></i></div><p>${scoringCriteria[i][1]}</p></div>`).join('')}<div class="assessment-note" style="margin-top:24px"><strong>Demo — illustrative assessment.</strong> These numbers demonstrate the interface. The real shops have not been assessed by Localize(r). The operational scoring method, weighting and review process are still to be defined.</div></section></div>`}
-function productModal(){const p=product(ui.product);if(!p)return '';return `<div class="modal-backdrop"><section class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title"><button class="icon-btn modal-close" data-action="close-modal" aria-label="Close product">${icon('close')}</button><div class="product-modal-inner"><img class="product-modal-image" src="${p.image}" alt="Illustrative ${esc(p.name)} photo"><div class="product-modal-copy"><div class="eyebrow">${esc(shop(p.storeId).name)}</div><h2 id="product-title">${esc(p.name)}</h2><p>${esc(p.description)}</p><div class="price">${money(p.price)}</div><label class="small" for="product-variant" style="margin-bottom:8px">${shop(p.storeId).category==='fashion'?'Size':'Option'}</label><select id="product-variant">${p.variants.map(v=>`<option ${ui.variant===v?'selected':''}>${esc(v)}</option>`).join('')}</select><div class="quantity"><button data-action="product-minus" aria-label="Decrease quantity">${icon('minus')}</button><span>${ui.productQty}</span><button data-action="product-plus" aria-label="Increase quantity">${icon('plus')}</button></div><button class="btn wide" data-action="add-product" data-id="${p.id}" ${p.inventory===0?'disabled':''}>${p.inventory===0?'Out of stock':'Add to neighborhood bag'}</button><p class="tiny" style="margin-top:15px;font-size:10px">Illustrative product, photograph and price. Not the merchant's actual inventory.</p></div></div></section></div>`}
+function productModal() {
+    const p = product(ui.product);
+    if (!p) return '';
+    const options = Object.keys(p.variants);
+    const selection = productSelection(p);
+    return `
+        <div class="modal-backdrop">
+            <section class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="product-title">
+                <button class="icon-btn modal-close" type="button" data-action="close-modal" aria-label="Close product">${icon('close')}</button>
+                <div class="product-modal-scroll">
+                    <div class="product-modal-inner">
+                        <div class="product-modal-media">
+                            <img src="${esc(p.image)}" alt="Illustrative ${esc(p.name)} photo">
+                        </div>
+                        <div class="product-modal-copy">
+                            <div class="eyebrow">${esc(shop(p.storeId).name)}</div>
+                            <h2 id="product-title">${esc(p.name)}</h2>
+                            <div class="product-price-row">
+                                <strong class="price">${money(p.price)}</strong>
+                                <span class="product-stock" id="product-stock" role="status">${selection.stock}</span>
+                            </div>
+                            <p class="product-description">${esc(p.description)}</p>
+                            <fieldset class="product-options">
+                                <legend>${esc(p.variantLabel)}</legend>
+                                <div class="product-option-list">
+                                    ${options.length === 1
+                                        ? `<span class="product-option-value">${esc(options[0])}</span>`
+                                        : options.map(option => `
+                                            <label class="product-option">
+                                                <input type="radio" name="product-variant" value="${esc(option)}" ${option === ui.variant ? 'checked' : ''}>
+                                                <span>${esc(option)}</span>
+                                            </label>`).join('')}
+                                </div>
+                                <p class="product-option-note" id="product-option-note" aria-live="polite">${esc(p.variants[ui.variant])}</p>
+                            </fieldset>
+                            <div class="product-detail-panel">
+                                <h3>Quality & product details</h3>
+                                <dl>${p.details.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+                            </div>
+                            <p class="product-sample-note">Illustrative product details, photography and pricing for the demo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-purchase">
+                    <div>
+                        <span class="product-quantity-label" id="product-quantity-label">Quantity</span>
+                        <div class="quantity" role="group" aria-labelledby="product-quantity-label">
+                            <button type="button" data-action="product-minus" aria-label="Decrease quantity" ${selection.quantity <= 1 ? 'disabled' : ''}>${icon('minus')}</button>
+                            <span id="product-quantity" aria-live="polite">${selection.quantity}</span>
+                            <button type="button" data-action="product-plus" aria-label="Increase quantity" ${selection.quantity >= selection.limit ? 'disabled' : ''}>${icon('plus')}</button>
+                        </div>
+                    </div>
+                    <button class="btn" type="button" data-action="add-product" data-id="${esc(p.id)}" ${selection.limit ? '' : 'disabled'}>${selection.actionLabel}</button>
+                </div>
+            </section>
+        </div>`;
+}
+
+function remainingProductStock(p) {
+    const inBag = state.cart.reduce((count, item) => count + (item.id === p.id ? item.qty : 0), 0);
+    return Math.max(0, p.inventory - inBag);
+}
+
+function productSelection(p) {
+    const line = state.cart.find(item => item.id === p.id && item.variant === ui.variant);
+    const limit = Math.min(remainingProductStock(p), Math.max(0, 99 - (line?.qty ?? 0)));
+    const quantity = Math.min(ui.productQty, limit);
+    const stock = p.inventory === 0 ? 'Out of stock' : !limit ? 'No more available to add' : 'In stock';
+    return {
+        line, limit, quantity, stock,
+        actionLabel: limit ? `Add to bag · ${money(p.price * quantity)}` : stock
+    };
+}
+
+function updateProductSelection(p) {
+    const selection = productSelection(p);
+    ui.productQty = selection.quantity || 1;
+    $('#product-option-note').textContent = p.variants[ui.variant];
+    $('#product-stock').textContent = selection.stock;
+    $('#product-quantity').textContent = selection.quantity;
+    $('[data-action="product-minus"]', modalRoot).disabled = selection.quantity <= 1;
+    $('[data-action="product-plus"]', modalRoot).disabled = selection.quantity >= selection.limit;
+    const add = $('[data-action="add-product"]', modalRoot);
+    add.textContent = selection.actionLabel;
+    add.disabled = !selection.limit;
+}
+
+function changeProductQuantity(delta) {
+    const p = product(ui.product);
+    if (!p) return;
+    ui.productQty = Math.max(1, ui.productQty + delta);
+    updateProductSelection(p);
+}
 function editProfileModal(){return `<div class="modal-backdrop"><section class="modal" style="max-width:480px" role="dialog" aria-modal="true" aria-label="Edit demo profile"><button class="icon-btn modal-close" data-action="close-modal" aria-label="Close profile editor">${icon('close')}</button><h2>Your little details.</h2><form id="profile-form"><div class="form-field"><label for="profile-name">Name</label><input id="profile-name" name="name" value="${esc(state.user.name)}" required maxlength="60"></div><div class="form-field"><label for="profile-email">Email</label><input id="profile-email" name="email" type="email" value="${esc(state.user.email)}" required maxlength="140"></div><div class="form-field"><label for="profile-address">Demo address</label><input id="profile-address" name="address" value="${esc(state.user.address)}" required maxlength="160"></div><button class="btn wide" type="submit">Save demo details</button></form></section></div>`}
 function resetModal() {
     return `
@@ -631,8 +828,38 @@ function restartDemo(start) {
     }
 }
 function renderModal(){const types={cart:cartModal,score:scoreModal,product:productModal,profile:editProfileModal,reset:resetModal,sale:saleDetailsModal,'edit-product':editProductModal};modalRoot.innerHTML=ui.modal&&types[ui.modal]?types[ui.modal]():'';document.body.style.overflow=ui.modal?'hidden':'';}
-function addProduct(id){const p=product(id);if(!p)return;if(p.inventory<ui.productQty){toast('This sample product has insufficient stock.');return;}const variant=ui.variant||p.variants[0];const existing=state.cart.find(x=>x.id===p.id&&x.variant===variant);if(existing){existing.qty=Math.min(p.inventory,99,existing.qty+ui.productQty);existing.price=p.price;}else state.cart.push({...p,variant,qty:ui.productQty});save();ui.modal=null;render();toast(`${p.name} added to your neighborhood bag.`);}
-function updateCart(index,delta){const item=state.cart[index];if(!item)return;item.qty=Math.max(1,Math.min(99,item.qty+delta));save();render();}
+function addProduct(id) {
+    const p = product(id);
+    if (!p?.listed || !Object.hasOwn(p.variants, ui.variant)) return;
+    const selection = productSelection(p);
+    if (!selection.limit || selection.quantity !== ui.productQty) {
+        updateProductSelection(p);
+        return;
+    }
+    if (selection.line) {
+        selection.line.qty += selection.quantity;
+        selection.line.price = p.price;
+    } else {
+        const {storeId, name, price, image} = p;
+        state.cart.push({id, storeId, name, price, image, variant: ui.variant, qty: selection.quantity});
+    }
+    save();
+    ui.modal = null;
+    render();
+    toast(`${p.name} added to your neighborhood bag.`);
+}
+function updateCart(index, delta) {
+    const item = state.cart[index];
+    if (!item) return;
+    const p = product(item.id);
+    if (delta > 0 && p && remainingProductStock(p) < delta) {
+        toast('No more units of this product are available to add.');
+        return;
+    }
+    item.qty = Math.max(1, Math.min(99, item.qty + delta));
+    save();
+    render();
+}
 function prepareOrder(id,storeId){const o=state.orders.find(x=>x.id===id);if(!o||!Object.hasOwn(o.preparations,storeId))return;o.preparations[storeId]=true;if(Object.values(o.preparations).every(Boolean)&&o.status==='preparing')o.status='ready';save();render();toast('Your items are ready. The buyer’s tracking has been updated.');}
 function approveReferral(id){const r=state.referrals.find(x=>x.id===id);if(!r||r.status!=='pending')return;r.status='approved';r.storeId='neighbor-'+r.id;const s={id:r.storeId,name:r.name,category:r.category,tag:r.category==='care'?'Botanical care':'Neighborhood fashion',image:r.category==='care'?'assets/care.jpg':'assets/clothing.jpg',mission:r.mission||r.story,description:'A fictional neighbor introduced through the Localize(r) referral demo.',address:r.address,lat:40.7251,lng:-73.9848,demoScore:84,scores:[86,83,84,83],reasons:[{label:'Introduced by a neighbor',detail:'Recommended through the interactive referral experience.'},{label:'A new local connection',detail:'A fictional storefront showing how a new shop joins the neighborhood.'},{label:'A mission to share',detail:r.story}],website:null,maps_url:null};if(!state.joinedStores.some(x=>x.id===s.id))state.joinedStores.push(s);if(!r.credited){state.credit+=5000;r.credited=true;}save();render();toast(`${r.name} is on the map. $50 demo credit added.`);}
 const actions={
@@ -659,8 +886,14 @@ home:()=>state.onboarded?go('discover'):(ui.authStep=0,render()),discover:()=>{s
 },
 filter:e=>{ui.category=e.dataset.id;ui.filtersOpen=false;ui.selected=null;render()},'clear-search':()=>{ui.query='';render();$('#shop-search')?.focus()},'reset-filters':()=>{ui.query='';ui.category='all';ui.minScore=0;ui.maxDistance=null;ui.filtersOpen=false;ui.selected=null;ui.homeSelected=false;ui.mapInitialized=false;render()},'toggle-map':()=>{ui.mapMode=!ui.mapMode;render()},
 shop:e=>go('shop',{shop:e.dataset.id,shopPhoto:ui.shop === e.dataset.id ? ui.shopPhoto : 'industry'}),
-'shop-photo':selectShopPhoto,catalog:e=>go('catalog',{shop:e.dataset.id}),product:e=>{ui.productQty=1;const p=product(e.dataset.id);ui.variant=p?.variants[0]||'';openModal('product',{product:e.dataset.id})},score:e=>openModal('score',{scoreShop:e.dataset.id}),
-'product-minus':()=>{ui.productQty=Math.max(1,ui.productQty-1);renderModal()},'product-plus':()=>{ui.productQty=Math.min(99,ui.productQty+1);renderModal()},'add-product':e=>addProduct(e.dataset.id),
+'shop-photo':selectShopPhoto,catalog:e=>go('catalog',{shop:e.dataset.id}),product:e=>{
+    const p = product(e.dataset.id);
+    if (!p?.listed) return;
+    ui.productQty = 1;
+    ui.variant = Object.keys(p.variants)[0];
+    openModal('product',{product:p.id});
+},score:e=>openModal('score',{scoreShop:e.dataset.id}),
+'product-minus':()=>changeProductQuantity(-1),'product-plus':()=>changeProductQuantity(1),'add-product':e=>addProduct(e.dataset.id),
 cart:()=>openModal('cart'),'close-modal':closeModal,'cart-minus':e=>updateCart(+e.dataset.index,-1),'cart-plus':e=>updateCart(+e.dataset.index,1),'cart-remove':e=>{state.cart.splice(+e.dataset.index,1);save();render()},checkout:()=>go('checkout'),'place-order':placeOrder,order:e=>go('tracking',{order:e.dataset.id}),
 favorite:e=>{const id=e.dataset.id;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();render();toast(state.favorites.includes(id)?'Saved. Keep this good discovery close.':'Removed from saved discoveries.')},
 'map-pin':e=>setMapSelection(ui.selected === e.dataset.id ? null : e.dataset.id),
@@ -680,7 +913,15 @@ document.addEventListener('focusin', dismissAddressListOutside);
 document.addEventListener('click',e=>{if(!e.target.closest('.map-canvas,.map-rich-preview'))closeMapPreview();const b=e.target.closest('[data-action]');if(b){if(b.disabled)return;e.preventDefault();e.stopPropagation();actions[b.dataset.action]?.(b);return}if(e.target.classList.contains('modal-backdrop'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal){e.preventDefault();closeModal();return}if(e.key==='Escape'&&(ui.selected||ui.homeSelected)){e.preventDefault();closeMapPreview(true);return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"][data-action]')){e.preventDefault();actions[e.target.dataset.action]?.(e.target)}if(e.key==='Tab'&&ui.modal){const focusables=[...modalRoot.querySelectorAll('button:not(:disabled),input,select,textarea,a[href],[tabindex="0"]')];const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
 document.addEventListener('input',e=>{if(e.target.closest('#store-filter-form'))updateFilterPreview();if(e.target.id==='shop-search'){const el=e.target,pos=el.selectionStart;ui.query=el.value;render();const next=$('#shop-search');next.focus();try{next.setSelectionRange(pos,pos)}catch{}}});
-document.addEventListener('change',e=>{if(e.target.closest('#store-filter-form'))updateFilterPreview();if(e.target.id==='sort-shops'){ui.sort=e.target.value;render()}if(e.target.id==='product-variant')ui.variant=e.target.value;if(e.target.id==='merchant-shop'){ui.merchantId=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.closest('#store-filter-form'))updateFilterPreview();if(e.target.id==='sort-shops'){ui.sort=e.target.value;render()}if(e.target.id==='merchant-shop'){ui.merchantId=e.target.value;render()}});
+modalRoot.addEventListener('change', event => {
+    const option = event.target;
+    if (!option.matches('input[name="product-variant"]:checked')) return;
+    const p = product(ui.product);
+    if (!p || !Object.hasOwn(p.variants, option.value)) return;
+    ui.variant = option.value;
+    updateProductSelection(p);
+});
 document.addEventListener('submit',e=>{const f=e.target;if(!['signup-form','location-form','referral-form','join-form','profile-form','store-details-form','product-edit-form','store-filter-form'].includes(f.id))return;e.preventDefault();if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));if(f.id==='store-filter-form'){const filters=readFilterForm();Object.assign(ui,filters,{filtersOpen:false,filterDraft:null,selected:null,homeSelected:false});render();return;}if(f.id==='signup-form'){state.user.name=d.name.trim();state.user.email=d.email.trim();state.role='buyer';save();ui.authStep=1;render();window.scrollTo(0,0)}if(f.id==='location-form'){
     const field = $('#address', f);
     const result = updateDeliveryAddress(field, true);
