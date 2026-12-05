@@ -170,7 +170,7 @@ function loader(){return `<main class="loader-shell">${brand()}<div class="loade
 function startLoading(destination='discover'){state.onboarded=true;save();ui.view='loading';render();clearTimeout(loaderTimer);loaderTimer=setTimeout(()=>go(destination),1800)}
 function filteredStores(filters={category:ui.category,minScore:ui.minScore,maxDistance:ui.maxDistance}){let list=stores().filter(s=>s.reviewStatus!=='pending'&&(filters.category==='all'||s.category===filters.category)&&s.demoScore>=filters.minScore&&(filters.maxDistance===null||distance(s)<=filters.maxDistance)&&insideMap(s));if(ui.query.trim()){const q=ui.query.toLowerCase();list=list.filter(s=>[s.name,s.tag,s.description,...products(s).map(p=>p.name)].join(' ').toLowerCase().includes(q))}if(ui.sort==='nearest')list.sort((a,b)=>distance(a)-distance(b));return list}
 function shopCard(s){return `<article class="shop-card"><div class="shop-photo" data-action="shop" data-id="${s.id}" role="button" tabindex="0" aria-label="Discover ${esc(s.name)}"><img src="${s.image}" alt="${shopImageAlt(s)}" loading="lazy"><span class="badge">${esc(s.tag)}</span><button class="favorite ${state.favorites.includes(s.id)?'is-favorite':''}" data-action="favorite" data-id="${s.id}" aria-label="${state.favorites.includes(s.id)?'Unsave':'Save'} ${esc(s.name)}">${icon('heart')}</button><span class="photo-note">Illustrative photo</span></div><div class="shop-heading"><button data-action="shop" data-id="${s.id}"><h3>${esc(s.name)}</h3></button>${scoreBadge(s)}</div><div class="shop-meta">${esc(s.address.split(',')[0])} · ${dist(s)}</div><div class="shop-reason">${icon(s.category==='fashion'?'recycle':'leaf')}<span>${esc(s.reasons[0].label)}</span></div></article>`}
-function explorer(){const list=filteredStores();return `<main class="explore-layout ${ui.mapMode?'map-mode':''}"><section class="explore-content"><div class="hello-line">${icon('pin')} EAST VILLAGE, NEW YORK <span style="margin:0 5px">/</span> YOUR NEIGHBORHOOD</div><h1 class="explore-title">Good things.<br>Closer to <span class="italic">home.</span></h1><p class="explore-intro">Discover local shops with a little more purpose.<br>Thoughtful finds, delivered together.</p><div class="neighborhood-note"><span class="leaf-circle">${icon('leaf')}</span><span>Less distance. More connection.</span></div><div class="search-box">${icon('search')}<input id="shop-search" value="${esc(ui.query)}" type="search" placeholder="Find a shop, a product, a good reason…" aria-label="Search shops or products">${ui.query?'<button data-action="clear-search" aria-label="Clear search">'+icon('close')+'</button>':''}</div><div class="filter-row" aria-label="Shop categories"><button class="chip ${ui.category==='all'?'active':''}" data-action="filter" data-id="all" aria-pressed="${ui.category==='all'}">All discoveries</button><button class="chip ${ui.category==='fashion'?'active':''}" data-action="filter" data-id="fashion" aria-pressed="${ui.category==='fashion'}">${icon('shirt')}Clothing & vintage</button><button class="chip ${ui.category==='care'?'active':''}" data-action="filter" data-id="care" aria-pressed="${ui.category==='care'}">${icon('drop')}Personal care</button></div>${appliedFilters()}<div class="results-head"><h2 id="map-results-title">${list.length} ${list.length===1?'shop':'shops'} in this map area</h2><select id="sort-shops" aria-label="Sort shops"><option value="curated" ${ui.sort==='curated'?'selected':''}>Curated for you</option><option value="nearest" ${ui.sort==='nearest'?'selected':''}>Closest to you</option></select></div><div id="shop-results">${list.length?`<div class="shop-grid">${list.map(shopCard).join('')}</div>`:emptyMapResults()}</div><div class="curation-note">${icon('info')}<div><strong>Real places. Sample discoveries.</strong><br>Six shops researched on Google Maps and official websites, plus clearly marked fictional shops. Photos, products, prices and Localize(r) scores are illustrative. ${'<button class="text-btn" data-action="promise" style="font-size:11px;padding:4px 0">Our approach</button>'}</div></div></section><section class="map-wrap" aria-label="Interactive map of East Village">${mapView(list)}</section></main><button class="mobile-view-toggle" data-action="toggle-map">${icon(ui.mapMode?'list':'map')}${ui.mapMode?'Show shops':'Explore map'}</button>`}
+function explorer(){const list=filteredStores();return `<main class="explore-layout ${ui.mapMode?'map-mode':''}"><section class="explore-content"><div class="hello-line">${icon('pin')} EAST VILLAGE, NEW YORK <span style="margin:0 5px">/</span> YOUR NEIGHBORHOOD</div><h1 class="explore-title">Good things.<br>Closer to <span class="italic">home.</span></h1><p class="explore-intro">Discover local shops with a little more purpose.<br>Thoughtful finds, delivered together.</p><div class="neighborhood-note"><span class="leaf-circle">${icon('leaf')}</span><span>Less distance. More connection.</span></div><div class="search-box">${icon('search')}<input id="shop-search" value="${esc(ui.query)}" type="search" placeholder="Find a shop, a product, a good reason…" aria-label="Search shops or products">${ui.query?'<button data-action="clear-search" aria-label="Clear search">'+icon('close')+'</button>':''}</div><div class="filter-row" aria-label="Shop categories"><button class="chip ${ui.category==='all'?'active':''}" data-action="filter" data-id="all" aria-pressed="${ui.category==='all'}">All discoveries</button><button class="chip ${ui.category==='fashion'?'active':''}" data-action="filter" data-id="fashion" aria-pressed="${ui.category==='fashion'}">${icon('shirt')}Clothing & vintage</button><button class="chip ${ui.category==='care'?'active':''}" data-action="filter" data-id="care" aria-pressed="${ui.category==='care'}">${icon('drop')}Personal care</button></div>${appliedFilters()}<div class="results-head"><h2 id="map-results-title">${list.length} ${list.length===1?'shop':'shops'} in this map area</h2><select id="sort-shops" aria-label="Sort shops"><option value="curated" ${ui.sort==='curated'?'selected':''}>Curated for you</option><option value="nearest" ${ui.sort==='nearest'?'selected':''}>Closest to you</option></select></div><div id="shop-results">${list.length?`<div class="shop-grid">${list.map(shopCard).join('')}</div>`:emptyMapResults()}</div><div class="curation-note">${icon('info')}<div><strong>Real places. Sample discoveries.</strong><br>Six shops researched on Google Maps and official websites, plus clearly marked fictional shops. Photos, products, prices and Localize(r) scores are illustrative. ${'<button class="text-btn" data-action="promise" style="font-size:11px;padding:4px 0">Our approach</button>'}</div></div></section><section class="map-wrap" aria-label="Interactive map of East Village">${mapView()}</section></main><button class="mobile-view-toggle" data-action="toggle-map">${icon(ui.mapMode?'list':'map')}${ui.mapMode?'Show shops':'Explore map'}</button>`}
 const mapPos=s=>({x:(s.lng+74.04)*60000,y:(40.90-s.lat)*80000});
 const homeLocation=()=>state.user.location||{lat:40.7265,lng:-73.9870};
 function mapBounds(){const c=ui.camera,{width:w,height:h}=ui.mapSize;return{left:c.x-w*c.scale/2,right:c.x+w*c.scale/2,top:c.y-h*c.scale/2,bottom:c.y+h*c.scale/2}}
@@ -179,13 +179,211 @@ function mapScreen(s){const p=mapPos(s),c=ui.camera;return{x:(p.x-c.x)/c.scale+u
 function fitMap(points,padding=85){if(!points.length)return;const ps=points.map(mapPos),xs=ps.map(p=>p.x),ys=ps.map(p=>p.y);const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);ui.camera={x:(minX+maxX)/2,y:(minY+maxY)/2,scale:Math.max(.22,(maxX-minX)/Math.max(150,ui.mapSize.width-padding*2),(maxY-minY)/Math.max(200,ui.mapSize.height-padding*2))};ui.mapInitialized=true;ui.selected=null;ui.homeSelected=false;paintMap(true)}
 function fitNeighborhood(){fitMap([{lat:40.7218,lng:-73.9901},{lat:40.7323,lng:-73.9768}],55)}
 function zoomMap(factor,anchor){const c=ui.camera,a=anchor||{x:ui.mapSize.width/2,y:ui.mapSize.height/2};const wx=c.x+(a.x-ui.mapSize.width/2)*c.scale,wy=c.y+(a.y-ui.mapSize.height/2)*c.scale;const scale=Math.max(.18,Math.min(27,c.scale*factor));ui.camera={x:Math.max(0,Math.min(8400,wx-(a.x-ui.mapSize.width/2)*scale)),y:Math.max(0,Math.min(16800,wy-(a.y-ui.mapSize.height/2)*scale)),scale};paintMap(true)}
-function markerGroups(list){const points=list.map(s=>({s,...mapScreen(s)})),groups=[];for(const p of points){let group=groups.find(g=>!g.some(x=>x.s.id===ui.selected)&&p.s.id!==ui.selected&&Math.abs(g[0].x-p.x)<103&&Math.abs(g[0].y-p.y)<48);if(group)group.push(p);else groups.push([p]);}return groups;}
-function markerHTML(list){const groups=markerGroups(list);let html=groups.map(group=>{const x=group.reduce((n,p)=>n+p.x,0)/group.length;let y=group.reduce((n,p)=>n+p.y,0)/group.length;const hp=mapScreen(homeLocation());if(group.length>1&&Math.abs(x-hp.x)<80&&Math.abs(y-hp.y)<60)y=hp.y-63;if(group.length>1)return `<button class="map-shop-pill map-cluster" style="left:${x}px;top:${y}px" data-action="map-cluster" data-id="${group.map(p=>p.s.id).join(',')}" aria-label="Zoom into ${group.length} nearby shops">${icon('store')}<strong>${group.length}</strong><span>shops</span></button>`;const s=group[0].s;return `<button class="map-shop-pill ${s.category} ${ui.selected===s.id?'selected':''}" style="left:${x}px;top:${y}px" data-action="map-pin" data-id="${s.id}" aria-label="Preview ${esc(s.name)}, ${s.demoScore} out of 100, ${s.category==='fashion'?'clothing and vintage':'personal care'}" aria-pressed="${ui.selected===s.id}"><span class="marker-icon">${icon(s.category==='fashion'?'shirt':'drop')}</span><strong>${s.demoScore}</strong><span class="marker-category">${s.category==='fashion'?'Vintage':'Care'}</span></button>`}).join('');const home=mapScreen(homeLocation());if(home.x>-30&&home.x<ui.mapSize.width+30&&home.y>-30&&home.y<ui.mapSize.height+30)html+=`<button class="map-home-marker ${ui.homeSelected?'selected':''}" style="left:${home.x}px;top:${home.y}px" data-action="map-home" aria-label="Your home at ${esc(state.user.address)}">${icon('home')}<span>Your home</span></button>`;return html;}
+function markerGroups(list){const points=list.map(s=>({s,...mapScreen(s)})),groups=[];for(const p of points){let group=groups.find(g=>Math.abs(g[0].x-p.x)<103&&Math.abs(g[0].y-p.y)<48);if(group)group.push(p);else groups.push([p]);}return groups;}
+function markerHTML(list){const groups=markerGroups(list);let html=groups.map(group=>{const x=group.reduce((n,p)=>n+p.x,0)/group.length;let y=group.reduce((n,p)=>n+p.y,0)/group.length;const hp=mapScreen(homeLocation());if(group.length>1&&Math.abs(x-hp.x)<80&&Math.abs(y-hp.y)<60)y=hp.y-63;if(group.length>1)return `<button class="map-shop-pill map-cluster" style="left:${x}px;top:${y}px" data-action="map-cluster" data-id="${group.map(p=>p.s.id).join(',')}" aria-label="Zoom into ${group.length} nearby shops">${icon('store')}<strong>${group.length}</strong><span>shops</span></button>`;const s=group[0].s;return `<button class="map-shop-pill ${s.category}" style="left:${x}px;top:${y}px" data-action="map-pin" data-id="${s.id}" aria-label="Preview ${esc(s.name)}, ${s.demoScore} out of 100, ${s.category==='fashion'?'clothing and vintage':'personal care'}"><span class="marker-icon">${icon(s.category==='fashion'?'shirt':'drop')}</span><strong>${s.demoScore}</strong><span class="marker-category">${s.category==='fashion'?'Vintage':'Care'}</span></button>`}).join('');const home=mapScreen(homeLocation());if(home.x>-30&&home.x<ui.mapSize.width+30&&home.y>-30&&home.y<ui.mapSize.height+30)html+=`<button class="map-home-marker" style="left:${home.x}px;top:${home.y}px" data-action="map-home" aria-label="Your home at ${esc(state.user.address)}">${icon('home')}<span>Your home</span></button>`;return html;}
 function mapPreviewHTML(){if(ui.homeSelected)return `<article class="map-rich-preview home-preview"><button class="icon-btn preview-close" data-action="unselect-map" aria-label="Close home preview">${icon('close')}</button><div class="home-preview-icon">${icon('home')}</div><div class="rich-preview-copy"><span class="eyebrow">Your home</span><h3>${esc(state.user.address)}</h3><p>${state.user.location?'The pin shows your confirmed building address.':'The pin uses the default East Village demo location.'}</p><button class="text-btn" data-action="profile">Manage my profile</button></div></article>`;const s=shop(ui.selected);if(!s||!insideMap(s))return '';return `<article class="map-rich-preview" aria-label="Preview of ${esc(s.name)}"><button class="icon-btn preview-close" data-action="unselect-map" aria-label="Close shop preview">${icon('close')}</button><div class="rich-preview-photo"><img src="${s.image}" alt="${shopImageAlt(s)}"><span class="badge">${icon(s.category==='fashion'?'shirt':'drop')}${s.category==='fashion'?'Clothing & vintage':'Personal care'}</span><span class="photo-note">Illustrative photo</span></div><div class="rich-preview-copy"><div class="flex between"><h3>${esc(s.name)}</h3><span class="preview-score">${icon('leaf')}<strong>${s.demoScore}</strong><small>/100</small></span></div><p class="preview-description">${esc(s.description)}</p><p class="preview-reason">${icon('check')}${esc(s.reasons[0].label)}</p><div class="flex between preview-bottom"><span class="tiny">${dist(s)} · ${s.demoOrigin==='seed'||!s.website?'Sample shop':'Researched local shop'}<br>Illustrative Localize(r) score</span><button class="btn compact" data-action="shop" data-id="${s.id}">Explore this shop</button></div></div></article>`;}
-function mapView(list){return `<div class="map-top"><div class="map-location">${icon('pin')}<div><strong>East Village</strong><span class="map-location-sub">The first Localize(r) neighborhood</span></div></div><button class="map-overview" data-action="overview-map">${icon('map')}Manhattan</button></div><div class="map-canvas" tabindex="0" role="region" aria-label="Interactive Manhattan map. Drag to move, scroll to zoom, or use arrow keys."><img class="map-background" src="assets/manhattan.svg" alt="Manhattan in gray, with East Village highlighted" draggable="false"><div class="map-marker-layer">${markerHTML(list)}</div></div><div class="map-view-notice">${icon('check')}<span>Results follow this map view</span></div><div class="map-controls"><button class="icon-btn" data-action="zoom-in" aria-label="Zoom in">${icon('plus')}</button><button class="icon-btn" data-action="zoom-out" aria-label="Zoom out">${icon('minus')}</button><button class="icon-btn" data-action="recenter" aria-label="Center map on your home">${icon('home')}</button><button class="icon-btn" data-action="neighborhood-map" aria-label="Return to East Village">${icon('pin')}</button></div><div id="map-preview-host">${mapPreviewHTML()}</div><div class="map-bottom-hint">Drag to explore · scroll or pinch to zoom</div><div class="map-attribution"><a href="https://data.cityofnewyork.us/resource/gthc-hcne.geojson" target="_blank" rel="noopener">NYC DCP boundaries</a> · Streets illustrative · Scores simulated</div>`;}
-function paintMap(syncResults=false){const canvas=$('.map-canvas');if(!canvas)return;const r=canvas.getBoundingClientRect();if(r.width&&r.height)ui.mapSize={width:r.width,height:r.height};const list=filteredStores(),c=ui.camera,bg=$('.map-background',canvas);if(bg){bg.style.width=8400/c.scale+'px';bg.style.height=16800/c.scale+'px';bg.style.left=(ui.mapSize.width/2-c.x/c.scale)+'px';bg.style.top=(ui.mapSize.height/2-c.y/c.scale)+'px'}const layer=$('.map-marker-layer',canvas);if(layer)layer.innerHTML=markerHTML(list);const host=$('#map-preview-host');if(host)host.innerHTML=mapPreviewHTML();const wrap=$('.map-wrap');wrap?.classList.toggle('has-map-preview',!!(ui.homeSelected||shop(ui.selected)&&insideMap(shop(ui.selected))));if(syncResults){const heading=$('#map-results-title');if(heading)heading.textContent=`${list.length} ${list.length===1?'shop':'shops'} in this map area`;const results=$('#shop-results');if(results)results.innerHTML=list.length?`<div class="shop-grid">${list.map(shopCard).join('')}</div>`:emptyMapResults();updateFilterPreview();} }
+function mapView(){return `<div class="map-top"><div class="map-location">${icon('pin')}<div><strong>East Village</strong><span class="map-location-sub">The first Localize(r) neighborhood</span></div></div><button class="map-overview" data-action="overview-map">${icon('map')}Manhattan</button></div><div class="map-canvas" tabindex="0" role="region" aria-label="Interactive Manhattan map. Drag to move, scroll to zoom, or use arrow keys."><img class="map-background" src="assets/manhattan.svg" alt="Manhattan in gray, with East Village highlighted" draggable="false"><div class="map-marker-layer"></div></div><div class="map-view-notice">${icon('check')}<span>Results follow this map view</span></div><div class="map-controls"><button class="icon-btn" data-action="zoom-in" aria-label="Zoom in">${icon('plus')}</button><button class="icon-btn" data-action="zoom-out" aria-label="Zoom out">${icon('minus')}</button><button class="icon-btn" data-action="recenter" aria-label="Center map on your home">${icon('home')}</button><button class="icon-btn" data-action="neighborhood-map" aria-label="Return to East Village">${icon('pin')}</button></div><div id="map-preview-host" data-selection=""></div><div class="map-bottom-hint">Drag to explore · scroll or pinch to zoom</div><div class="map-attribution"><a href="https://data.cityofnewyork.us/resource/gthc-hcne.geojson" target="_blank" rel="noopener">NYC DCP boundaries</a> · Streets illustrative · Scores simulated</div>`;}
+function paintMapSelection() {
+    const host = $('#map-preview-host');
+    if (!host) return;
+    const selection = ui.homeSelected ? 'home' : ui.selected || '';
+    for (const marker of document.querySelectorAll('.map-canvas [data-action="map-pin"], .map-canvas [data-action="map-home"]')) {
+        const selected = marker.dataset.action === 'map-home' ? ui.homeSelected : marker.dataset.id === ui.selected;
+        marker.classList.toggle('selected', selected);
+        marker.setAttribute('aria-pressed', String(selected));
+    }
+    if (host.dataset.selection !== selection) {
+        host.innerHTML = mapPreviewHTML();
+        host.dataset.selection = selection;
+    }
+    host.closest('.map-wrap').classList.toggle('has-map-preview', Boolean(selection));
+}
+
+function setMapSelection(shopId = null, home = false) {
+    if (ui.selected === shopId && ui.homeSelected === home) return;
+    ui.selected = shopId;
+    ui.homeSelected = home;
+    paintMapSelection();
+}
+
+function closeMapPreview(restoreFocus = false) {
+    if (!ui.selected && !ui.homeSelected) return;
+    const host = $('#map-preview-host');
+    const returnTarget = restoreFocus && host?.contains(document.activeElement)
+        ? $('.map-canvas [aria-pressed="true"]') || $('.map-canvas')
+        : null;
+    setMapSelection();
+    returnTarget?.focus({preventScroll: true});
+}
+
+const paintedMapMarkers = new WeakMap();
+
+function paintMap(syncResults = false) {
+    const canvas = $('.map-canvas');
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) ui.mapSize = {width: rect.width, height: rect.height};
+    const list = filteredStores();
+    const camera = ui.camera;
+    const {width, height} = ui.mapSize;
+    const background = $('.map-background', canvas);
+    if (background) {
+        background.style.width = 8400 / camera.scale + 'px';
+        background.style.height = 16800 / camera.scale + 'px';
+        background.style.left = width / 2 - camera.x / camera.scale + 'px';
+        background.style.top = height / 2 - camera.y / camera.scale + 'px';
+    }
+    if (ui.selected && !list.some(store => store.id === ui.selected)) ui.selected = null;
+    const layer = $('.map-marker-layer', canvas);
+    const markers = markerHTML(list);
+    if (paintedMapMarkers.get(layer) !== markers) {
+        layer.innerHTML = markers;
+        paintedMapMarkers.set(layer, markers);
+    }
+    paintMapSelection();
+    if (syncResults) {
+        const heading = $('#map-results-title');
+        if (heading) heading.textContent = `${list.length} ${list.length === 1 ? 'shop' : 'shops'} in this map area`;
+        const results = $('#shop-results');
+        if (results) results.innerHTML = list.length ? `<div class="shop-grid">${list.map(shopCard).join('')}</div>` : emptyMapResults();
+        updateFilterPreview();
+    }
+}
 function emptyMapResults(){const hasFilters=activeFilterCount()||ui.query;return `<div class="empty">${icon(hasFilters?'settings':'map')}<h3>${hasFilters?'No shops match these filters.':'No shops in this view yet.'}</h3><p>${hasFilters?'Try a lower score, another type or a larger distance.':'Move the map or return to East Village. The rest of Manhattan is coming later.'}</p><button class="btn light compact" data-action="${hasFilters?'clear-store-filters':'reset-filters'}">${hasFilters?'Clear store filters':'Show East Village shops'}</button></div>`}
-function bindMap(){const map=$('.map-canvas');if(!map)return;const r=map.getBoundingClientRect();if(r.width&&r.height){ui.mapSize={width:r.width,height:r.height};if(!ui.mapInitialized){fitNeighborhood();ui.mapInitialized=true}}paintMap(true);let drag=null,pinch=null,frame=0,wheelTimer;const pointers=new Map();const paint=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;paintMap(false)})};map.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});map.setPointerCapture(e.pointerId);map.classList.add('is-dragging');if(pointers.size===1)drag={x:e.clientX,y:e.clientY,c:{...ui.camera}};if(pointers.size===2){const [a,b]=[...pointers.values()],rect=map.getBoundingClientRect();const middle={x:(a.x+b.x)/2-rect.left,y:(a.y+b.y)/2-rect.top};pinch={distance:Math.hypot(a.x-b.x,a.y-b.y),c:{...ui.camera},world:{x:ui.camera.x+(middle.x-ui.mapSize.width/2)*ui.camera.scale,y:ui.camera.y+(middle.y-ui.mapSize.height/2)*ui.camera.scale}}}});map.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinch){const[a,b]=[...pointers.values()],rect=map.getBoundingClientRect(),mid={x:(a.x+b.x)/2-rect.left,y:(a.y+b.y)/2-rect.top};const scale=Math.max(.18,Math.min(27,pinch.c.scale*pinch.distance/Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))));ui.camera={x:pinch.world.x-(mid.x-ui.mapSize.width/2)*scale,y:pinch.world.y-(mid.y-ui.mapSize.height/2)*scale,scale}}else if(drag){ui.camera={...drag.c,x:Math.max(0,Math.min(8400,drag.c.x-(e.clientX-drag.x)*drag.c.scale)),y:Math.max(0,Math.min(16800,drag.c.y-(e.clientY-drag.y)*drag.c.scale))}}paint()});const finish=e=>{if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);pinch=null;if(pointers.size===1){const p=[...pointers.values()][0];drag={x:p.x,y:p.y,c:{...ui.camera}}}else{drag=null;map.classList.remove('is-dragging');paintMap(true)}};map.addEventListener('pointerup',finish);map.addEventListener('pointercancel',finish);map.addEventListener('wheel',e=>{e.preventDefault();const rect=map.getBoundingClientRect();const old=ui.camera,c={...old};const scale=Math.max(.18,Math.min(27,c.scale*Math.exp(Math.max(-150,Math.min(150,e.deltaY))*.003)));const a={x:e.clientX-rect.left,y:e.clientY-rect.top};ui.camera={scale,x:c.x+(a.x-ui.mapSize.width/2)*(c.scale-scale),y:c.y+(a.y-ui.mapSize.height/2)*(c.scale-scale)};paint();clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>paintMap(true),100)},{passive:false});map.addEventListener('keydown',e=>{if(e.target!==map)return;const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(dirs[e.key]){e.preventDefault();const[dX,dY]=dirs[e.key];ui.camera.x+=dX*ui.mapSize.width*ui.camera.scale*.22;ui.camera.y+=dY*ui.mapSize.height*ui.camera.scale*.22;paintMap(true)}if(e.key==='+'||e.key==='='){e.preventDefault();zoomMap(.7)}if(e.key==='-'){e.preventDefault();zoomMap(1.4)}});}
+function bindMap() {
+    const map = $('.map-canvas');
+    if (!map) return;
+    const rect = map.getBoundingClientRect();
+    if (rect.width && rect.height && !ui.mapInitialized) {
+        ui.mapSize = {width: rect.width, height: rect.height};
+        fitNeighborhood();
+    } else {
+        paintMap(true);
+    }
+
+    const tapTolerance = 6;
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+    let moving = false;
+    let frame = 0;
+    let wheelTimer;
+
+    const queuePaint = () => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (map.isConnected) paintMap();
+        });
+    };
+
+    const syncMap = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        if (map.isConnected) paintMap(true);
+    };
+
+    const beginGesture = () => {
+        moving = true;
+        map.classList.add('is-dragging');
+        closeMapPreview();
+    };
+
+    map.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || pointers.size >= 2 || (!pointers.size && event.target.closest('button'))) return;
+        const point = {x: event.clientX, y: event.clientY};
+        pointers.set(event.pointerId, point);
+        map.setPointerCapture(event.pointerId);
+        if (pointers.size === 1) {
+            drag = {...point, camera: {...ui.camera}};
+        } else {
+            beginGesture();
+            const [first, second] = pointers.values();
+            const bounds = map.getBoundingClientRect();
+            const x = (first.x + second.x) / 2 - bounds.left - ui.mapSize.width / 2;
+            const y = (first.y + second.y) / 2 - bounds.top - ui.mapSize.height / 2;
+            const distance = Math.hypot(first.x - second.x, first.y - second.y);
+            pinch = {distance, scale: ui.camera.scale, x: ui.camera.x + x * ui.camera.scale, y: ui.camera.y + y * ui.camera.scale};
+        }
+    });
+
+    map.addEventListener('pointermove', event => {
+        if (!pointers.has(event.pointerId)) return;
+        pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+        if (pinch) {
+            const [first, second] = pointers.values();
+            const bounds = map.getBoundingClientRect();
+            const x = (first.x + second.x) / 2 - bounds.left - ui.mapSize.width / 2;
+            const y = (first.y + second.y) / 2 - bounds.top - ui.mapSize.height / 2;
+            const distance = Math.max(1, Math.hypot(first.x - second.x, first.y - second.y));
+            const scale = Math.max(.18, Math.min(27, pinch.scale * pinch.distance / distance));
+            ui.camera = {x: pinch.x - x * scale, y: pinch.y - y * scale, scale};
+        } else {
+            const dx = event.clientX - drag.x;
+            const dy = event.clientY - drag.y;
+            if (!moving && Math.hypot(dx, dy) <= tapTolerance) return;
+            if (!moving) beginGesture();
+            const {x, y, scale} = drag.camera;
+            ui.camera = {
+                x: Math.max(0, Math.min(8400, x - dx * scale)),
+                y: Math.max(0, Math.min(16800, y - dy * scale)),
+                scale
+            };
+        }
+        queuePaint();
+    });
+
+    const finish = event => {
+        if (!pointers.delete(event.pointerId)) return;
+        pinch = null;
+        if (pointers.size) {
+            drag = {...pointers.values().next().value, camera: {...ui.camera}};
+            return;
+        }
+        if (moving) syncMap();
+        else if (event.type === 'pointerup' && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) <= tapTolerance) {
+            closeMapPreview();
+        }
+        map.classList.remove('is-dragging');
+        drag = null;
+        moving = false;
+    };
+    map.addEventListener('pointerup', finish);
+    map.addEventListener('pointercancel', finish);
+    map.addEventListener('lostpointercapture', finish);
+
+    map.addEventListener('wheel', event => {
+        event.preventDefault();
+        if (!event.deltaY) return;
+        closeMapPreview();
+        const bounds = map.getBoundingClientRect();
+        const camera = ui.camera;
+        const scale = Math.max(.18, Math.min(27, camera.scale * Math.exp(Math.max(-150, Math.min(150, event.deltaY)) * .003)));
+        const x = event.clientX - bounds.left - ui.mapSize.width / 2;
+        const y = event.clientY - bounds.top - ui.mapSize.height / 2;
+        ui.camera = {scale, x: camera.x + x * (camera.scale - scale), y: camera.y + y * (camera.scale - scale)};
+        queuePaint();
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(syncMap, 100);
+    }, {passive: false});
+
+    map.addEventListener('keydown', event => {
+        if (event.target !== map) return;
+        const directions = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+        if (directions[event.key]) {
+            event.preventDefault();
+            closeMapPreview();
+            const [dx, dy] = directions[event.key];
+            ui.camera.x += dx * ui.mapSize.width * ui.camera.scale * .22;
+            ui.camera.y += dy * ui.mapSize.height * ui.camera.scale * .22;
+            syncMap();
+        } else if (['+', '=', '-'].includes(event.key)) {
+            event.preventDefault();
+            closeMapPreview();
+            zoomMap(event.key === '-' ? 1.4 : .7);
+        }
+    });
+}
 window.addEventListener('resize',()=>{if(ui.view==='discover')paintMap(true)});
 function productCard(p){return `<article class="product-card"><div class="product-image" data-action="product" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${esc(p.name)}"><img src="${p.image}" alt="Illustrative ${esc(p.name)} photo" loading="lazy"><button class="icon-btn" data-action="product" data-id="${p.id}" aria-label="Choose ${esc(p.name)}">${icon('plus')}</button></div><div class="product-info"><button data-action="product" data-id="${p.id}">${esc(p.name)}</button><strong>${money(p.price)}</strong></div><div class="product-category">${esc(shop(p.storeId).name)} · ${p.inventory===0?'Out of stock':'Demo item'}</div></article>`}
 const scoringCriteria = [
@@ -343,7 +541,9 @@ shop:e=>go('shop',{shop:e.dataset.id}),catalog:e=>go('catalog',{shop:e.dataset.i
 'product-minus':()=>{ui.productQty=Math.max(1,ui.productQty-1);renderModal()},'product-plus':()=>{ui.productQty=Math.min(99,ui.productQty+1);renderModal()},'add-product':e=>addProduct(e.dataset.id),
 cart:()=>openModal('cart'),'close-modal':closeModal,'cart-minus':e=>updateCart(+e.dataset.index,-1),'cart-plus':e=>updateCart(+e.dataset.index,1),'cart-remove':e=>{state.cart.splice(+e.dataset.index,1);save();render()},checkout:()=>go('checkout'),'place-order':placeOrder,order:e=>go('tracking',{order:e.dataset.id}),
 favorite:e=>{const id=e.dataset.id;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();render();toast(state.favorites.includes(id)?'Saved. Keep this good discovery close.':'Removed from saved discoveries.')},
-'map-pin':e=>{ui.selected=e.dataset.id;ui.homeSelected=false;paintMap(false)},'unselect-map':()=>{ui.selected=null;ui.homeSelected=false;paintMap(false)},'map-home':()=>{ui.selected=null;ui.homeSelected=true;paintMap(false)},'map-cluster':e=>fitMap(e.dataset.id.split(',').map(shop).filter(Boolean),100),'zoom-in':()=>zoomMap(.7),'zoom-out':()=>zoomMap(1.4),recenter:()=>{const p=mapPos(homeLocation());ui.camera={...p,scale:Math.max(1.2,Math.min(ui.camera.scale,2.5))};ui.homeSelected=true;ui.selected=null;paintMap(true)},'neighborhood-map':fitNeighborhood,'overview-map':()=>fitMap([{lat:40.701,lng:-74.022},{lat:40.882,lng:-73.929}],35),
+'map-pin':e=>setMapSelection(ui.selected === e.dataset.id ? null : e.dataset.id),
+'unselect-map':()=>closeMapPreview(true),
+'map-home':()=>setMapSelection(null, !ui.homeSelected),'map-cluster':e=>fitMap(e.dataset.id.split(',').map(shop).filter(Boolean),100),'zoom-in':()=>zoomMap(.7),'zoom-out':()=>zoomMap(1.4),recenter:()=>{const p=mapPos(homeLocation());ui.camera={...p,scale:Math.max(1.2,Math.min(ui.camera.scale,2.5))};ui.homeSelected=true;ui.selected=null;paintMap(true)},'neighborhood-map':fitNeighborhood,'overview-map':()=>fitMap([{lat:40.701,lng:-74.022},{lat:40.882,lng:-73.929}],35),
 'view-merchant':e=>{state.role='merchant';save();go('merchant',{merchantId:e.dataset.id})},prepare:e=>prepareOrder(e.dataset.id,e.dataset.shop),'toggle-controls':()=>{ui.demo=!ui.demo;render()},'open-controls':()=>{ui.demo=true;render()},'replay-loader':()=>startLoading(state.role==='merchant'?'merchant':'discover'),
 'advance-delivery':()=>{const o=currentOrder();if(!o||!Object.values(o.preparations).every(Boolean))return;if(o.status==='ready')o.status='out';else if(o.status==='out')o.status='delivered';state.role='buyer';save();const wasDemo=ui.demo;ui.view='tracking';ui.order=o.id;ui.demo=wasDemo;render();toast(o.status==='delivered'?'All your good finds have arrived.':'One delivery, collecting all your good finds.')},
 'fill-referral':()=>{const f=$('#referral-form');f.elements.name.value='The Kind Corner';f.elements.address.value='210 E 9th St, East Village';f.elements.story.value='A friendly little shop with refillable botanical care and community workshops.';f.elements.category.value='care';f.elements.name.focus();toast('A fictional sample. Make it your own or submit it.')},
@@ -355,8 +555,8 @@ function dismissAddressListOutside(event) {
 }
 document.addEventListener('pointerdown', dismissAddressListOutside);
 document.addEventListener('focusin', dismissAddressListOutside);
-document.addEventListener('click',e=>{if((ui.selected||ui.homeSelected)&&!e.target.closest('.map-rich-preview,.map-shop-pill,.map-home-marker')){ui.selected=null;ui.homeSelected=false;paintMap(false);}const b=e.target.closest('[data-action]');if(b){if(b.disabled)return;e.preventDefault();e.stopPropagation();actions[b.dataset.action]?.(b);return}if(e.target.classList.contains('modal-backdrop'))closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal){e.preventDefault();closeModal();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"][data-action]')){e.preventDefault();actions[e.target.dataset.action]?.(e.target)}if(e.key==='Tab'&&ui.modal){const focusables=[...modalRoot.querySelectorAll('button:not(:disabled),input,select,textarea,a[href],[tabindex="0"]')];const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
+document.addEventListener('click',e=>{if(!e.target.closest('.map-canvas,.map-rich-preview'))closeMapPreview();const b=e.target.closest('[data-action]');if(b){if(b.disabled)return;e.preventDefault();e.stopPropagation();actions[b.dataset.action]?.(b);return}if(e.target.classList.contains('modal-backdrop'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal){e.preventDefault();closeModal();return}if(e.key==='Escape'&&(ui.selected||ui.homeSelected)){e.preventDefault();closeMapPreview(true);return}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"][data-action]')){e.preventDefault();actions[e.target.dataset.action]?.(e.target)}if(e.key==='Tab'&&ui.modal){const focusables=[...modalRoot.querySelectorAll('button:not(:disabled),input,select,textarea,a[href],[tabindex="0"]')];const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
 document.addEventListener('input',e=>{if(e.target.closest('#store-filter-form'))updateFilterPreview();if(e.target.id==='shop-search'){const el=e.target,pos=el.selectionStart;ui.query=el.value;render();const next=$('#shop-search');next.focus();try{next.setSelectionRange(pos,pos)}catch{}}});
 document.addEventListener('change',e=>{if(e.target.closest('#store-filter-form'))updateFilterPreview();if(e.target.id==='sort-shops'){ui.sort=e.target.value;render()}if(e.target.id==='product-variant')ui.variant=e.target.value;if(e.target.id==='merchant-shop'){ui.merchantId=e.target.value;render()}});
 document.addEventListener('submit',e=>{const f=e.target;if(!['signup-form','location-form','referral-form','join-form','profile-form','store-details-form','product-edit-form','store-filter-form'].includes(f.id))return;e.preventDefault();if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f));if(f.id==='store-filter-form'){const filters=readFilterForm();Object.assign(ui,filters,{filtersOpen:false,filterDraft:null,selected:null,homeSelected:false});render();return;}if(f.id==='signup-form'){state.user.name=d.name.trim();state.user.email=d.email.trim();state.role='buyer';save();ui.authStep=1;render();window.scrollTo(0,0)}if(f.id==='location-form'){
