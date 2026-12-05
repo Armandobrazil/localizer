@@ -45,6 +45,7 @@ function initialUI(role) {
 }
 let ui = initialUI(state.role);
 let lastFocus=null,toastTimer,loaderTimer;
+let mapResizeObserver;
 const DELIVERY=490;
 const root=$('#app'),modalRoot=$('#modal-root');
 const save=()=>{try{localStorage.setItem('localizer-demo-v1',JSON.stringify(state))}catch{toast('Your browser cannot save this session. The demo still works.')}};
@@ -73,6 +74,7 @@ function closeModal(){ui.modal=null;renderModal();lastFocus?.focus?.()}
 const scoreBadge=s=>`<button class="mini-score" data-action="score" data-id="${s.id}" aria-label="${esc(s.name)} illustrative Localize(r) score ${s.demoScore} out of 100">${icon('leaf')}${s.demoScore}<span class="tiny" style="font-size:8px">DEMO</span></button>`;
 function header(){return `<header class="site-header">${brand()}<nav class="header-nav" aria-label="Main navigation"><button class="nav-link ${ui.view==='discover'?'active':''}" data-action="discover">Discover</button><button class="nav-link ${ui.view==='referrals'?'active':''}" data-action="referrals">Refer a shop</button><button class="nav-link ${ui.view==='promise'?'active':''}" data-action="promise">Our approach</button></nav><div class="header-tools"><span class="location-label">${icon('pin')}East Village, NYC</span><button class="restart-demo-button" type="button" data-action="reset-demo" aria-label="Restart demo" title="Restart demo">${icon('restart')}<span>Restart demo</span></button><button class="icon-btn cart-button" data-action="cart" aria-label="Open shopping bag, ${cartQty()} items">${icon('bag')}${cartQty()?`<span class="cart-count">${cartQty()}</span>`:''}</button><button class="avatar" data-action="profile" aria-label="Your profile">${esc(initials())}</button></div></header>`}
 function render(){
+mapResizeObserver?.disconnect();
 if(!state.onboarded){root.innerHTML=signup();modalRoot.innerHTML='';bindDeliveryAddress();return}
 if(ui.view==='loading'){root.innerHTML=loader();modalRoot.innerHTML='';return}
 const views={discover:explorer,shop:shopPage,catalog:catalogPage,checkout:checkoutPage,tracking:trackingPage,referrals:referralPage,profile:profilePage,merchant:merchantPage,join:joinPage,promise:promisePage};
@@ -170,7 +172,7 @@ function bindDeliveryAddress() {
 function loader(){return `<main class="loader-shell">${brand()}<div class="loader-flower" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="loader-leaf" style="transform:rotate(${i*45}deg);animation-delay:${i*.15}s"></i>`).join('')}</div><div class="eyebrow" style="margin-bottom:15px">A neighborhood of possibilities</div><h1>Finding good things<br><span class="italic">around you.</span></h1><p>Connecting you with shops that make the neighborhood.</p><div class="loader-line" role="progressbar" aria-label="Loading neighborhood"><i></i></div><span class="tiny">EAST VILLAGE · NEW YORK</span><span class="loader-bottom">A little less distance. A little more connection.</span></main>`}
 function startLoading(destination='discover'){state.onboarded=true;save();ui.view='loading';render();clearTimeout(loaderTimer);loaderTimer=setTimeout(()=>go(destination),1800)}
 function filteredStores(filters={category:ui.category,minScore:ui.minScore,maxDistance:ui.maxDistance}){let list=stores().filter(s=>s.reviewStatus!=='pending'&&(filters.category==='all'||s.category===filters.category)&&s.demoScore>=filters.minScore&&(filters.maxDistance===null||distance(s)<=filters.maxDistance)&&insideMap(s));if(ui.query.trim()){const q=ui.query.toLowerCase();list=list.filter(s=>[s.name,s.tag,s.description,...products(s).map(p=>p.name)].join(' ').toLowerCase().includes(q))}if(ui.sort==='nearest')list.sort((a,b)=>distance(a)-distance(b));return list}
-function shopCard(s){return `<article class="shop-card"><div class="shop-photo" data-action="shop" data-id="${s.id}" role="button" tabindex="0" aria-label="Discover ${esc(s.name)}"><img src="${s.image}" alt="${shopImageAlt(s)}" loading="lazy"><span class="badge">${esc(s.tag)}</span><button class="favorite ${state.favorites.includes(s.id)?'is-favorite':''}" data-action="favorite" data-id="${s.id}" aria-label="${state.favorites.includes(s.id)?'Unsave':'Save'} ${esc(s.name)}">${icon('heart')}</button><span class="photo-note">Illustrative photo</span></div><div class="shop-heading"><button data-action="shop" data-id="${s.id}"><h3>${esc(s.name)}</h3></button>${scoreBadge(s)}</div><div class="shop-meta">${esc(s.address.split(',')[0])} · ${dist(s)}</div><div class="shop-reason">${icon(s.category==='fashion'?'recycle':'leaf')}<span>${esc(s.reasons[0].label)}</span></div></article>`}
+function shopCard(s){return `<article class="shop-card" data-shop-id="${esc(s.id)}"><div class="shop-photo" data-action="shop" data-id="${s.id}" role="button" tabindex="0" aria-label="Discover ${esc(s.name)}"><img src="${s.image}" alt="${shopImageAlt(s)}" loading="lazy"><span class="badge">${esc(s.tag)}</span><button class="favorite ${state.favorites.includes(s.id)?'is-favorite':''}" data-action="favorite" data-id="${s.id}" aria-label="${state.favorites.includes(s.id)?'Unsave':'Save'} ${esc(s.name)}">${icon('heart')}</button><span class="photo-note">Illustrative photo</span></div><div class="shop-heading"><button data-action="shop" data-id="${s.id}"><h3>${esc(s.name)}</h3></button>${scoreBadge(s)}</div><div class="shop-meta">${esc(s.address.split(',')[0])} · ${dist(s)}</div><div class="shop-reason">${icon(s.category==='fashion'?'recycle':'leaf')}<span>${esc(s.reasons[0].label)}</span></div></article>`}
 function explorer(){const list=filteredStores();return `<main class="explore-layout ${ui.mapMode?'map-mode':''}"><section class="explore-content"><div class="hello-line">${icon('pin')} EAST VILLAGE, NEW YORK <span style="margin:0 5px">/</span> YOUR NEIGHBORHOOD</div><h1 class="explore-title">Good things.<br>Closer to <span class="italic">home.</span></h1><p class="explore-intro">Discover local shops with a little more purpose.<br>Thoughtful finds, delivered together.</p><div class="neighborhood-note"><span class="leaf-circle">${icon('leaf')}</span><span>Less distance. More connection.</span></div><div class="search-box">${icon('search')}<input id="shop-search" value="${esc(ui.query)}" type="search" placeholder="Find a shop, a product, a good reason…" aria-label="Search shops or products">${ui.query?'<button data-action="clear-search" aria-label="Clear search">'+icon('close')+'</button>':''}</div><div class="filter-row" aria-label="Shop categories"><button class="chip ${ui.category==='all'?'active':''}" data-action="filter" data-id="all" aria-pressed="${ui.category==='all'}">All discoveries</button><button class="chip ${ui.category==='fashion'?'active':''}" data-action="filter" data-id="fashion" aria-pressed="${ui.category==='fashion'}">${icon('shirt')}Clothing & vintage</button><button class="chip ${ui.category==='care'?'active':''}" data-action="filter" data-id="care" aria-pressed="${ui.category==='care'}">${icon('drop')}Personal care</button></div>${appliedFilters()}<div class="results-head"><h2 id="map-results-title">${list.length} ${list.length===1?'shop':'shops'} in this map area</h2><select id="sort-shops" aria-label="Sort shops"><option value="curated" ${ui.sort==='curated'?'selected':''}>Curated for you</option><option value="nearest" ${ui.sort==='nearest'?'selected':''}>Closest to you</option></select></div><div id="shop-results">${list.length?`<div class="shop-grid">${list.map(shopCard).join('')}</div>`:emptyMapResults()}</div><div class="curation-note">${icon('info')}<div><strong>Real places. Sample discoveries.</strong><br>Six shops researched on Google Maps and official websites, plus clearly marked fictional shops. Photos, products, prices and Localize(r) scores are illustrative. ${'<button class="text-btn" data-action="promise" style="font-size:11px;padding:4px 0">Our approach</button>'}</div></div></section><section class="map-wrap" aria-label="Interactive map of East Village">${mapView()}</section></main><button class="mobile-view-toggle" data-action="toggle-map">${icon(ui.mapMode?'list':'map')}${ui.mapMode?'Show shops':'Explore map'}</button>`}
 const mapPos=s=>({x:(s.lng+74.04)*60000,y:(40.90-s.lat)*80000});
 const homeLocation=()=>state.user.location||{lat:40.7265,lng:-73.9870};
@@ -219,6 +221,38 @@ function closeMapPreview(restoreFocus = false) {
 
 const paintedMapMarkers = new WeakMap();
 
+function syncShopResults(list) {
+    const results = $('#shop-results');
+    const grid = $('.shop-grid', results);
+    if (!list.length) {
+        if (grid) results.innerHTML = emptyMapResults();
+        return;
+    }
+    if (!grid) {
+        results.innerHTML = `<div class="shop-grid">${list.map(shopCard).join('')}</div>`;
+        return;
+    }
+
+    const existingCards = new Map(Array.from(grid.children, card => [card.dataset.shopId, card]));
+    const visibleIds = new Set(list.map(store => store.id));
+    for (const [id, card] of existingCards) {
+        if (!visibleIds.has(id)) card.remove();
+    }
+
+    let nextCard = grid.firstElementChild;
+    for (const store of list) {
+        const card = existingCards.get(store.id);
+        if (card) {
+            if (card === nextCard) nextCard = card.nextElementSibling;
+            else grid.insertBefore(card, nextCard);
+        } else if (nextCard) {
+            nextCard.insertAdjacentHTML('beforebegin', shopCard(store));
+        } else {
+            grid.insertAdjacentHTML('beforeend', shopCard(store));
+        }
+    }
+}
+
 function paintMap(syncResults = false) {
     const canvas = $('.map-canvas');
     if (!canvas) return;
@@ -244,9 +278,11 @@ function paintMap(syncResults = false) {
     paintMapSelection();
     if (syncResults) {
         const heading = $('#map-results-title');
-        if (heading) heading.textContent = `${list.length} ${list.length === 1 ? 'shop' : 'shops'} in this map area`;
-        const results = $('#shop-results');
-        if (results) results.innerHTML = list.length ? `<div class="shop-grid">${list.map(shopCard).join('')}</div>` : emptyMapResults();
+        if (heading) {
+            const label = `${list.length} ${list.length === 1 ? 'shop' : 'shops'} in this map area`;
+            if (heading.textContent !== label) heading.textContent = label;
+            syncShopResults(list);
+        }
         updateFilterPreview();
     }
 }
@@ -254,13 +290,23 @@ function emptyMapResults(){const hasFilters=activeFilterCount()||ui.query;return
 function bindMap() {
     const map = $('.map-canvas');
     if (!map) return;
-    const rect = map.getBoundingClientRect();
-    if (rect.width && rect.height && !ui.mapInitialized) {
-        ui.mapSize = {width: rect.width, height: rect.height};
-        fitNeighborhood();
-    } else {
-        paintMap(true);
-    }
+    const refreshMapLayout = () => {
+        const {width, height} = map.getBoundingClientRect();
+        if (width && height && !ui.mapInitialized) {
+            ui.mapSize = {width, height};
+            fitNeighborhood();
+        } else {
+            paintMap(true);
+        }
+    };
+    refreshMapLayout();
+    mapResizeObserver = new ResizeObserver(([entry]) => {
+        const {width, height} = entry.contentRect;
+        if (map.isConnected && width && height && (width !== ui.mapSize.width || height !== ui.mapSize.height)) {
+            refreshMapLayout();
+        }
+    });
+    mapResizeObserver.observe(map);
 
     const tapTolerance = 6;
     const pointers = new Map();
@@ -385,7 +431,6 @@ function bindMap() {
         }
     });
 }
-window.addEventListener('resize',()=>{if(ui.view==='discover')paintMap(true)});
 function productCard(p){return `<article class="product-card"><div class="product-image" data-action="product" data-id="${p.id}" tabindex="0" role="button" aria-label="View ${esc(p.name)}"><img src="${p.image}" alt="Illustrative ${esc(p.name)} photo" loading="lazy"><button class="icon-btn" data-action="product" data-id="${p.id}" aria-label="Choose ${esc(p.name)}">${icon('plus')}</button></div><div class="product-info"><button data-action="product" data-id="${p.id}">${esc(p.name)}</button><strong>${money(p.price)}</strong></div><div class="product-category">${esc(shop(p.storeId).name)} · ${p.inventory===0?'Out of stock':'Demo item'}</div></article>`}
 const scoringCriteria = [
     ['Environmental impact', 'Materials, packaging, waste and how the shop keeps products and materials in use.'],
