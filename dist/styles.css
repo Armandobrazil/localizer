@@ -114,3 +114,55 @@ img[src="assets/shop-care-ritual.jpg"] {
         font-size: max(16px, 1rem);
     }
 }
+
+.delivery-address-combobox {
+    position: relative;
+}
+.delivery-address-list {
+    position: absolute;
+    z-index: 5;
+    inset: calc(100% + 5px) 0 auto;
+    max-height: min(260px, 40dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 7px 20px #203c3024;
+}
+.delivery-address-list [role="option"] {
+    min-height: 44px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    cursor: pointer;
+}
+.delivery-address-list [role="option"]:hover,
+.delivery-address-list [aria-selected="true"] {
+    background: var(--sage);
+    color: var(--green);
+}
+
+.shop-hero-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #e9eedf;
+    color: var(--green);
+    text-align: left;
+}
+.shop-hero-score:hover { border-color: var(--green); }
+.shop-hero-score > .icon { flex: 0 0 18px; width: 18px; height: 18px; }
+.shop-hero-score > .icon:last-child { flex-basis: 15px; width: 15px; height: 15px; }
+.shop-hero-score-label { display: grid; gap: 2px; font-size: 13px; font-weight: 750; }
+.shop-hero-score-label small,
+.shop-hero-score strong span { color: var(--muted); font-size: 10px; font-weight: 650; }
+.shop-hero-score strong { font-size: 20px; line-height: 1; white-space: nowrap; }
